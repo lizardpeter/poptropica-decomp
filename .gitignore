@@ -1,0 +1,19 @@
+target/
+.DS_Store
+Thumbs.db
+
+# Raw preservation corpora are intentionally kept outside Git.
+corpus/
+raw/
+downloads/
+installed/
+*.swf
+*.air
+*.apk
+*.ipa
+*.exe
+*.dll
+
+# Generated large analysis output.
+evidence/manifests/*.json
+!evidence/manifests/.gitkeep
