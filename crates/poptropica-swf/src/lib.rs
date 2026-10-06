@@ -332,7 +332,30 @@ pub fn tag_name(code: u16) -> &'static str {
 
 #[cfg(test)]
 mod tests {
+    use std::io::Write;
+
+    use flate2::{Compression as FlateCompression, write::ZlibEncoder};
+
     use super::*;
+
+    fn minimal_fws(extra_tags: &[u8]) -> Vec<u8> {
+        // RECT: Nbits=1 and all four coordinates=0.
+        let mut body = vec![
+            0x08, 0x00, // FrameSize RECT.
+            0x00, 0x0c, // 12.0 fps, FIXED8 little-endian.
+            0x01, 0x00, // One frame.
+        ];
+        body.extend_from_slice(extra_tags);
+        body.extend_from_slice(&[0x00, 0x00]); // End tag.
+
+        let total_len = (8 + body.len()) as u32;
+        let mut swf = Vec::with_capacity(total_len as usize);
+        swf.extend_from_slice(b"FWS");
+        swf.push(10);
+        swf.extend_from_slice(&total_len.to_le_bytes());
+        swf.extend_from_slice(&body);
+        swf
+    }
 
     #[test]
     fn rejects_non_swf() {
@@ -340,6 +363,52 @@ mod tests {
             inspect(b"not an swf"),
             Err(SwfError::BadSignature(_))
         ));
+    }
+
+    #[test]
+    fn parses_minimal_fws() {
+        let swf = minimal_fws(&[]);
+        let summary = inspect(&swf).expect("minimal FWS should parse");
+
+        assert_eq!(summary.version, 10);
+        assert_eq!(summary.declared_uncompressed_len, swf.len() as u32);
+        assert_eq!(summary.frame_rate, 12.0);
+        assert_eq!(summary.frame_count, 1);
+        assert_eq!(summary.tags.len(), 1);
+        assert_eq!(summary.tags[0].code, 0);
+    }
+
+    #[test]
+    fn parses_cws_to_same_logical_structure() {
+        let fws = minimal_fws(&[]);
+
+        let mut encoder = ZlibEncoder::new(Vec::new(), FlateCompression::default());
+        encoder.write_all(&fws[8..]).unwrap();
+        let compressed_body = encoder.finish().unwrap();
+
+        let mut cws = Vec::new();
+        cws.extend_from_slice(b"CWS");
+        cws.push(fws[3]);
+        cws.extend_from_slice(&fws[4..8]);
+        cws.extend_from_slice(&compressed_body);
+
+        let summary = inspect(&cws).expect("CWS should decompress and parse");
+        assert!(matches!(summary.compression, Compression::Zlib));
+        assert_eq!(summary.actual_uncompressed_len, fws.len());
+        assert_eq!(summary.frame_rate, 12.0);
+    }
+
+    #[test]
+    fn detects_avm2_tag() {
+        // DoABC tag code 82 with a zero-length payload. The structural scanner
+        // only inventories the tag at this stage; ABC validation is a later layer.
+        let do_abc_header = ((82u16) << 6).to_le_bytes();
+        let swf = minimal_fws(&do_abc_header);
+        let summary = inspect(&swf).unwrap();
+
+        assert!(summary.features.avm2_abc);
+        assert_eq!(summary.tags[0].code, 82);
+        assert_eq!(summary.tags[1].code, 0);
     }
 
     #[test]
