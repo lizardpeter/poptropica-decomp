@@ -10,7 +10,9 @@ function itemHit(hitClip:MovieClip):Void {
         return;
     }
 
-    if (hitClip.npc || hitClip.isChar) {
+    // The retail guard is on the actor running itemHit(), not on the item.
+    // NPC/character instances therefore cannot collect world inventory.
+    if (this.npc || this.isChar) {
         return;
     }
 
