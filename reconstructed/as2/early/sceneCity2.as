@@ -31,7 +31,7 @@ function initChars():Void {
     char1.createNPC(
         200, 200, 0, 0,
         "random",
-        "undefined",
+        undefined,
         "both"
     );
     char1.avatar.nextFrame();
@@ -39,7 +39,7 @@ function initChars():Void {
     char2.createNPC(
         0, 300, 0, 0,
         "random",
-        "undefined",
+        undefined,
         "both"
     );
     char2.avatar.nextFrame();
@@ -47,7 +47,7 @@ function initChars():Void {
     char3.createNPC(
         300, 200, 0, 0,
         "random",
-        "undefined",
+        undefined,
         "both"
     );
     char3.avatar.nextFrame();
