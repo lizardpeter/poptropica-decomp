@@ -62,7 +62,7 @@ def rect_end(data: bytes, off: int = 8) -> int:
         read_bits(nbits)
     return (bit + 7) // 8
 
-def parse_tags(data: bytes, start: int, end: int | None = None, depth: int = 0) -> list[dict[str, Any]]:
+def parse_tags(data: bytes, start: int, end: int | None = None, depth: int = 0, owner_sprite_id: int | None = None) -> list[dict[str, Any]]:
     end = len(data) if end is None else end
     pos = start
     out: list[dict[str, Any]] = []
