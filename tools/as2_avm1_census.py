@@ -81,12 +81,12 @@ def parse_tags(data: bytes, start: int, end: int | None = None, depth: int = 0) 
         data_end = data_off + length
         if data_end > end:
             break
-        rec = {"code": code, "header_offset": header_off, "data_offset": data_off, "end_offset": data_end, "depth": depth}
+        rec = {"code": code, "header_offset": header_off, "data_offset": data_off, "end_offset": data_end, "depth": depth, "owner_sprite_id": owner_sprite_id, "frame_index": frame_index}
         if code == 39 and length >= 4:
             sid, frames = struct.unpack_from("<HH", data, data_off)
             rec["sprite_id"] = sid
             rec["frame_count"] = frames
-            rec["children"] = parse_tags(data, data_off + 4, data_end, depth + 1)
+            rec["children"] = parse_tags(data, data_off + 4, data_end, depth + 1, sid)
         out.append(rec)
         pos = data_end
         if code == 0:
@@ -289,9 +289,22 @@ def analyze(path: Path) -> dict[str, Any]:
         string_pool.update(strings)
         endpoints.update(s for s in strings if re.search(r"(^|/)\w[\w./-]*\.php(?:\?|$)", s, re.I))
         export_name = exports.get(cid) if cid is not None else None
+        stream_functions = []
+        for i, action in enumerate(actions):
+            if action["name"] not in ("DefineFunction", "DefineFunction2"):
+                continue
+            assigned = action.get("function_name") or ""
+            if not assigned and i and actions[i-1]["name"] == "Push":
+                names = resolved_push_strings(actions[i-1])
+                assigned = names[-1] if names else ""
+            if assigned:
+                stream_functions.append(assigned)
         streams.append({
             "kind": kind, "character_id": cid, "export_name": export_name, "offset": start,
+            "owner_sprite_id": tag.get("owner_sprite_id"), "frame_index": tag.get("frame_index", 0),
             "action_count": sum(ops.values()), "opcode_counts": dict(sorted(ops.items())),
+            "defined_functions": stream_functions,
+            "endpoint_strings": sorted({s for s in strings if re.search(r"(^|/)\\w[\\w./-]*\\.php(?:\\?|$)", s, re.I)}),
         })
         if kind == "DoInitAction" and export_name and export_name.startswith("__Packages."):
             class_name = export_name[len("__Packages."):]
@@ -320,7 +333,7 @@ def analyze(path: Path) -> dict[str, Any]:
             "action_count": sum(total_ops.values()), "opcode_counts": dict(sorted(total_ops.items())),
             "exported_class_count": len(classes), "poptropica_class_count": sum(c["is_poptropica"] for c in classes),
             "class_method_count": sum(c["method_count"] for c in classes), "unique_string_count": len(string_pool),
-            "endpoint_strings": sorted(endpoints), "classes": classes,
+            "endpoint_strings": sorted(endpoints), "action_streams": streams, "classes": classes,
         },
     }
 
