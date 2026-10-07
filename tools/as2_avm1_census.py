@@ -147,9 +147,9 @@ def parse_push(payload: bytes, pool: list[str]) -> list[dict[str, Any]]:
         out.append({"type": kind, "value": value, "resolved": resolved})
     return out
 
-def parse_action_block(buf: bytes, base: int = 0) -> list[dict[str, Any]]:
+def parse_action_block(buf: bytes, base: int = 0, inherited_pool: list[str] | None = None) -> list[dict[str, Any]]:
     pos = 0
-    pool: list[str] = []
+    pool: list[str] = list(inherited_pool or [])
     out: list[dict[str, Any]] = []
     while pos < len(buf):
         start = pos
