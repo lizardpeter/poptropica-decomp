@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/poptropica-reverse/island-model.schema.json",
+  "title": "Poptropica recovered island model",
+  "type": "object",
+  "required": ["schema_version", "lineage", "island", "rooms", "transitions", "items", "events", "completion"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "lineage": { "type": "string" },
+    "island": {
+      "type": "object",
+      "required": ["key", "name", "entry_scene", "medallion_item_id"],
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "entry_scene": { "type": "string" },
+        "medallion_item_id": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "room_no", "display_name", "source_swf", "physics"],
+        "properties": {
+          "key": { "type": "string" },
+          "room_no": { "type": "integer" },
+          "display_name": { "type": "string" },
+          "source_swf": { "type": "string" },
+          "physics": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "transitions": { "type": "array", "items": { "type": "object" } },
+    "items": { "type": "array", "items": { "type": "object" } },
+    "events": { "type": "array", "items": { "type": "object" } },
+    "completion": { "type": "object" }
+  },
+  "additionalProperties": true
+}
