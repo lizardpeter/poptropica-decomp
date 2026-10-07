@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "lineage": "AS2/AVM1",
+  "island": {
+    "key": "Early",
+    "name": "Early Poptropica Island",
+    "entry_scene": "City2",
+    "medallion_item_id": 1001
+  },
+  "rooms": [
+    {"key":"Giant","room_no":0,"display_name":"The Purple Giant","source_swf":"scenes/islandEarly/sceneGiant.swf","physics":{"gravity":1.5,"base_ground":1000,"left":0,"right":2064,"up":0,"down":700}},
+    {"key":"Garden","room_no":1,"display_name":"Giant's Garden","source_swf":"scenes/islandEarly/sceneGarden.swf","physics":{"gravity":1.5,"base_ground":1200,"left":0,"right":2600,"up":0,"down":950}},
+    {"key":"Graveyard","room_no":2,"display_name":"Aircraft Graveyard","source_swf":"scenes/islandEarly/sceneGraveyard.swf","physics":{"gravity":1.5,"base_ground":1200,"left":0,"right":2600,"up":0,"down":950}},
+    {"key":"City","room_no":3,"display_name":"Poptropica Towers","source_swf":"scenes/islandEarly/sceneCity.swf","physics":{"gravity":1.5,"base_ground":1572,"left":0,"right":3700,"up":0,"down":1370}},
+    {"key":"City2","room_no":4,"display_name":"Main Street","source_swf":"scenes/islandEarly/sceneCity2.swf","physics":{"gravity":1.5,"base_ground":1482,"left":0,"right":3150,"up":0,"down":1320}},
+    {"key":"Jamestown","room_no":5,"display_name":"Early Poptropica","source_swf":"scenes/islandEarly/sceneJamestown.swf","physics":{"gravity":1.5,"base_ground":1100,"left":0,"right":4000,"up":0,"down":850}},
+    {"key":"Dark","room_no":6,"display_name":"Dark Room","source_swf":"scenes/islandEarly/sceneDark.swf","physics":{"gravity":1.5,"base_ground":2156,"left":0,"right":2400,"up":0,"down":2200}},
+    {"key":"Pit","room_no":7,"display_name":"The Pit","source_swf":"scenes/islandEarly/scenePit.swf","physics":{"gravity":1.5,"base_ground":1719,"left":0,"right":1037,"up":0,"down":1719}},
+    {"key":"Balance","room_no":8,"display_name":"Storage Cavern","source_swf":"scenes/islandEarly/sceneBalance.swf","physics":{"gravity":1.5,"base_ground":1800,"left":0,"right":1964,"up":0,"down":1600}},
+    {"key":"Museum","room_no":9,"display_name":"The Museum","source_swf":"scenes/islandEarly/sceneMuseum.swf","physics":{"gravity":1.5,"base_ground":767,"left":0,"right":1200,"up":0,"down":800}},
+    {"key":"Common","room_no":10,"display_name":"PopShop","source_swf":"scenes/islandEarly/sceneCommon.swf","physics":{"gravity":1.5,"base_ground":680,"left":0,"right":700,"up":0,"down":700}},
+    {"key":"Arcade","room_no":11,"display_name":"Arcade","source_swf":"scenes/islandEarly/sceneArcade.swf","physics":{"gravity":1.5,"base_ground":760,"left":0,"right":796,"up":0,"down":782}}
+  ],
+  "transitions": [
+    {"from":"City2","to":"Common","spawn":[470,655],"label":"COMMON ROOM"},
+    {"from":"City2","to":"Museum","spawn":[615,740],"label":"ENTER"},
+    {"from":"City2","to":"Jamestown","spawn":[30,800],"label":"GO RIGHT","via":"AdGroundH"},
+    {"from":"City2","to":"Pit","spawn":[810,90],"label":"GO DOWN"},
+    {"from":"City2","to":"City","spawn":[3670,1330],"label":"GO LEFT","via":"AdGroundH"},
+    {"from":"City2","to":"Arcade","spawn":[396,342],"label":"ENTER"},
+    {"from":"City","to":"City2","spawn":[15,1220],"label":"GO RIGHT","via":"AdGroundH"},
+    {"from":"City","to":"Giant","spawn":[180,632],"label":"GO UP"},
+    {"from":"City","to":"Dark","spawn":[1182,102],"label":"GO DOWN"},
+    {"from":"Pit","to":"City2","spawn":[738,1220],"label":"GO UP"},
+    {"from":"Pit","to":"Dark","spawn":[2356,2125],"label":"GO LEFT","via":"AdUnderH"},
+    {"from":"Dark","to":"Pit","spawn":[20,1670],"label":"GO RIGHT","via":"AdUnderH"},
+    {"from":"Dark","to":"City","spawn":[2295,1330],"label":"GO UP"},
+    {"from":"Jamestown","to":"Balance","spawn":[1690,114],"label":"GO DOWN"},
+    {"from":"Jamestown","to":"City2","spawn":[3130,1220],"label":"GO LEFT","via":"AdGroundH"},
+    {"from":"Balance","to":"Jamestown","spawn":[2458,800],"label":"GO UP"},
+    {"from":"Giant","to":"City","spawn":[462,70],"label":"GO DOWN"},
+    {"from":"Giant","to":"Garden","spawn":[15,900],"label":"GO RIGHT","via":"AdSkyH","gate_event":"returnEgg"},
+    {"from":"Garden","to":"Giant","spawn":[2040,632],"label":"GO LEFT","via":"AdSkyH"},
+    {"from":"Garden","to":"Graveyard","spawn":[30,885],"label":"GO RIGHT","via":"AdSkyH"},
+    {"from":"Garden","to":"City2","spawn":[1768,-600],"label":"GO DOWN","one_way":true},
+    {"from":"Graveyard","to":"Garden","spawn":[2540,900],"label":"GO LEFT","via":"AdSkyH"},
+    {"from":"Museum","to":"City2","spawn":[428,1220],"label":"EXIT"},
+    {"from":"Common","to":"City2","spawn":[1274,1220],"label":"EXIT"},
+    {"from":"Arcade","to":"City2","spawn":[2396,1220],"label":"EXIT"}
+  ],
+  "items": [
+    {"id":1,"name":"Water Bucket","scene":"Garden","position":[2385,903],"consumed_by":"returnBucket"},
+    {"id":2,"name":"Golden Egg","scene":"Dark","position":[1144,1210],"consumed_by":"returnEgg"},
+    {"id":3,"name":"Signal Flag","scene":"City2","position":[1868,245],"consumed_by":"returnFlag"},
+    {"id":4,"name":"Glow Stick","scene":"Balance","position":[210,203],"effect":"illuminates Dark room","consumed":false},
+    {"id":5,"name":"Jet Pack","scene":"Graveyard","position":[2275,845],"equip":{"slot":"packFrame","value":"jet"},"auto_equip_on_pickup":true,"consumed":false},
+    {"id":6,"name":"Prized Porker","scene":"Pit","position":[918,1685],"consumed_by":"returnPig"},
+    {"id":1001,"name":"Early Poptropica Medallion","scene":"Jamestown","reward":true,"equip":{"slot":"overshirtFrame","value":"medalEarly"}}
+  ],
+  "events": [
+    {"name":"returnEgg","requires_item":2,"consumes_item":2,"effect":"removes giant club gate"},
+    {"name":"returnPig","requires_item":6,"consumes_item":6},
+    {"name":"returnBucket","requires_item":1,"consumes_item":1},
+    {"name":"returnFlag","requires_item":3,"consumes_item":3}
+  ],
+  "completion": {
+    "requires_events":["returnPig","returnBucket","returnFlag"],
+    "world_effects":["raise returned flag","show ship","show final settler"],
+    "reward_item_id":1001,
+    "reward_side_effect":"getItem detects island medallion, calls sendFinishedIsland and increments islandCompletions"
+  },
+  "persistence": {
+    "inventory":"FunBrain_so.data.inventory[island]",
+    "removed_items":"FunBrain_so.data.removedItems[island]",
+    "completed_events":"FunBrain_so.data.completedEvents[island]",
+    "island_completions":"FunBrain_so.data.islandCompletions[island]"
+  }
+}
