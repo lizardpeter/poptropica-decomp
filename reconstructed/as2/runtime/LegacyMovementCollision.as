@@ -349,7 +349,7 @@ function climbOff():Void {
 
 function swimHit(hitClip:MovieClip):Void {
     if (currentHit != hitClip) {
-        splash(2, 40, 30);
+        splash(40, 30);
         currentHit = hitClip;
     }
 
