@@ -201,13 +201,13 @@ def parse_action_block(buf: bytes, base: int = 0) -> list[dict[str, Any]]:
                     rec["parameters"] = params
                     rec["code_size"] = size
                     if pos + size <= len(buf):
-                        rec["body"] = parse_action_block(buf[pos:pos+size], base + pos)
+                        rec["body"] = parse_action_block(buf[pos:pos+size], base + pos, pool)
                         pos += size
         elif op == 0x94 and len(payload) >= 2:
             size = struct.unpack_from("<H", payload, 0)[0]
             rec["code_size"] = size
             if pos + size <= len(buf):
-                rec["body"] = parse_action_block(buf[pos:pos+size], base + pos)
+                rec["body"] = parse_action_block(buf[pos:pos+size], base + pos, pool)
                 pos += size
         out.append(rec)
     return out
