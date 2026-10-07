@@ -36,7 +36,7 @@ item1001.swf  a81bbf5e9f549af7d825627cce203e626d448bb11c8c75550d680979c5b4d225
 The legacy `itemHit(hitClip)` routine recovers this essential behavior:
 
 ```text
-if sceneIsVisible && hitClip.hit.hitTest(player.hit) && !hitClip.npc && !hitClip.isChar:
+if sceneIsVisible && hitClip.hit.hitTest(player.hit) && !player.npc && !player.isChar:
     player.speed  = 0
     player.vSpeed = 0
 
@@ -123,7 +123,7 @@ camera.scene.char.avatar.setParts()
 camera.scene.char.avatar.savePartsToSO()
 ```
 
-Take Off clears `packFrame`, reapplies parts, and saves the avatar.
+Take Off resets `packFrame = 1`, reapplies parts, and saves the avatar.
 
 The generic item pickup code also immediately equips item 5 when collected.
 
