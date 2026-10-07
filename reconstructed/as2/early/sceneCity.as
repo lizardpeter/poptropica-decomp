@@ -156,7 +156,7 @@ function initChars():Void {
     char3.createNPC(
         0, 0, 0, 0,
         "specific", 1, undefined,
-        0xD89C90, 0xD89C90,
+        0xD89210, 0xD89210,
         "open", "vendor", "shadow1",
         1, "vendor", "vendor",
         1, 1, 1
