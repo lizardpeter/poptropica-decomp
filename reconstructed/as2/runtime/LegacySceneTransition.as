@@ -44,8 +44,8 @@ function loadScene(
             );
 
         avatar.updateIslandData(
-            callback,
-            islandName
+            islandName,
+            callback
         );
     } else {
         loadSceneInternal(
@@ -134,8 +134,8 @@ function loadSceneInternal(
     }
 
     avatar.checkForNewIslandStart(
-        sceneName,
-        islandName
+        islandName,
+        sceneName
     );
 }
 
@@ -170,8 +170,8 @@ function exitRoom(clip:MovieClip):Void {
             );
 
         avatar.updateIslandData(
-            callback,
-            islandName
+            islandName,
+            callback
         );
     } else {
         exitRoomInternal(clip);
