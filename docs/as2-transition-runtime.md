@@ -144,7 +144,7 @@ yPos
 dir
 ```
 
-When the loader sees method `return`, it restores these values, clears the returnQuest
+When the loader sees room `return`, it restores these values, clears the returnQuest
 object, and flushes the token.
 
 That is a strong candidate for the generic cross-client return contract used when an
