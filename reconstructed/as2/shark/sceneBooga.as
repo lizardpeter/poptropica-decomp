@@ -328,27 +328,40 @@ cryTimer.onEnterFrame = function():Void {
 _root.makeBackground();
 _root.makeBackdrop();
 
-// The retail scene uses six explicit MovieClipLoader objects rather than
-// loadSceneChars(). This semantic loop represents the same six independent
-// loads while preserving the common loadingFinished barrier.
+// The retail scene uses six explicitly named MovieClipLoader objects.
+// Their names matter because init() later unloads selected characters through
+// loader1, loader3, and loader4.
 var Chars:Array = new Array();
 
-function queueBoogaCharacter(
-    clip:MovieClip
-):Void {
-    var l:MovieClipLoader =
-        new MovieClipLoader();
+var loader:MovieClipLoader =
+    new MovieClipLoader();
+loader.loadClip("char.swf", char);
+Chars.push(char);
 
-    l.loadClip("char.swf", clip);
-    Chars.push(clip);
-}
+var loader1:MovieClipLoader =
+    new MovieClipLoader();
+loader1.loadClip("char.swf", char1);
+Chars.push(char1);
 
-queueBoogaCharacter(char);
-queueBoogaCharacter(char1);
-queueBoogaCharacter(char2);
-queueBoogaCharacter(char3);
-queueBoogaCharacter(char4);
-queueBoogaCharacter(char5);
+var loader2:MovieClipLoader =
+    new MovieClipLoader();
+loader2.loadClip("char.swf", char2);
+Chars.push(char2);
+
+var loader3:MovieClipLoader =
+    new MovieClipLoader();
+loader3.loadClip("char.swf", char3);
+Chars.push(char3);
+
+var loader4:MovieClipLoader =
+    new MovieClipLoader();
+loader4.loadClip("char.swf", char4);
+Chars.push(char4);
+
+var loader5:MovieClipLoader =
+    new MovieClipLoader();
+loader5.loadClip("char.swf", char5);
+Chars.push(char5);
 
 var loadCheck:MovieClip =
     createEmptyMovieClip("loadCheck", 1);
