@@ -65,6 +65,7 @@ def rect_end(data: bytes, off: int = 8) -> int:
 def parse_tags(data: bytes, start: int, end: int | None = None, depth: int = 0, owner_sprite_id: int | None = None) -> list[dict[str, Any]]:
     end = len(data) if end is None else end
     pos = start
+    frame_index = 0
     out: list[dict[str, Any]] = []
     while pos + 2 <= end:
         header_off = pos
@@ -89,6 +90,8 @@ def parse_tags(data: bytes, start: int, end: int | None = None, depth: int = 0, 
             rec["children"] = parse_tags(data, data_off + 4, data_end, depth + 1, sid)
         out.append(rec)
         pos = data_end
+        if code == 1:
+            frame_index += 1
         if code == 0:
             break
     return out
