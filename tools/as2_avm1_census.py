@@ -137,7 +137,7 @@ def parse_push(payload: bytes, pool: list[str]) -> list[dict[str, Any]]:
             raw = payload[pos:pos+8]; pos += 8
             value = struct.unpack("<d", raw[4:8] + raw[0:4])[0]; resolved = value
         elif kind == 7 and pos + 4 <= len(payload):
-            value = struct.unpack_from("<I", payload, pos)[0]; pos += 4; resolved = value
+            value = struct.unpack_from("<i", payload, pos)[0]; pos += 4; resolved = value
         elif kind == 8 and pos < len(payload):
             value = payload[pos]; pos += 1; resolved = pool[value] if value < len(pool) else None
         elif kind == 9 and pos + 2 <= len(payload):
