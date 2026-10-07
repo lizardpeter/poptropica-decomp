@@ -59,7 +59,7 @@ function diveHit(hitClip:MovieClip):Void {
     }
 
     hitClip.doHit(this);
-    splash(2, 40, 30);
+    splash(40, 30);
 
     currentSpecialHit = hitClip;
     diveWait = 0;
@@ -89,7 +89,7 @@ function diveOff():Void {
     diving = false;
     gravityOffset = 0;
 
-    splash(2, 20, 30);
+    splash(20, 30);
 
     if (upIsDown) {
         vSpeed = -12;
