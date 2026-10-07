@@ -151,7 +151,9 @@ settler5.finishText2 =
 settler5.clickMe = function():Void {
     if (haveFlag && settler3.completed && settler4.completed) {
         finish = true;
-    } else if (haveFlag && (settler3.completed || settler4.completed)) {
+    } else if (haveFlag) {
+        // The flag is accepted even when one or both other possessions are still
+        // missing; finishText2 explains that it will be raised after they return.
         finish2 = true;
     }
 };
