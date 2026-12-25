@@ -1,0 +1,2 @@
+stop();
+loadingFinished = true;

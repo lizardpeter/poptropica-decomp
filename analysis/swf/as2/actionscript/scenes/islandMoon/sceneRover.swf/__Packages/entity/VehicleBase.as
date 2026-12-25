@@ -1,0 +1,159 @@
+class entity.VehicleBase extends entity.MapEntity
+{
+   var FRONT_POINT;
+   var LEFT_FRONT_POINT;
+   var LEFT_POINT;
+   var LEFT_REAR_POINT;
+   var REAR_POINT;
+   var RIGHT_FRONT_POINT;
+   var RIGHT_POINT;
+   var RIGHT_REAR_POINT;
+   var _collisionPoints;
+   var _collisions;
+   var _mover;
+   var _target;
+   var accelerating = false;
+   static var LEFT = 0;
+   static var RIGHT = 1;
+   static var FRONT = 2;
+   static var REAR = 3;
+   static var LEFT_FRONT = 4;
+   static var RIGHT_FRONT = 5;
+   static var LEFT_REAR = 6;
+   static var RIGHT_REAR = 7;
+   var REVERSE_ACCELERATION = -0.5;
+   var MIN_TURNING_VELOCITY = 1.5;
+   var COLLISION_DECELERATION = 0.75;
+   var COLLISION_SPEED = 4;
+   var SIDE_IMPACT = 2;
+   function VehicleBase(container, x, y, asset)
+   {
+      super(container,x,y,asset);
+   }
+   function init()
+   {
+      this._target = new flash.geom.Point(0,0);
+      this._collisions = new Array(false,false,false,false);
+      this._collisionPoints = new Array();
+      this.LEFT_POINT = new flash.geom.Point(-20,0);
+      this.RIGHT_POINT = new flash.geom.Point(20,0);
+      this.FRONT_POINT = new flash.geom.Point(0,-30);
+      this.REAR_POINT = new flash.geom.Point(0,40);
+      this.LEFT_FRONT_POINT = new flash.geom.Point(-25,-10);
+      this.RIGHT_FRONT_POINT = new flash.geom.Point(25,-10);
+      this.LEFT_REAR_POINT = new flash.geom.Point(-25,30);
+      this.RIGHT_REAR_POINT = new flash.geom.Point(25,30);
+      this.display();
+   }
+   function display(container)
+   {
+      if(container == undefined)
+      {
+         container = super.container;
+      }
+      var _loc2_ = super.display(container);
+      return _loc2_;
+   }
+   function update()
+   {
+   }
+   function accelerate()
+   {
+      this._mover.accelerateByRotation(this._mover.acceleration);
+      this.accelerating = true;
+   }
+   function reverse()
+   {
+      this._mover.accelerateByRotation(this.REVERSE_ACCELERATION);
+   }
+   function checkCurrentCollision(point)
+   {
+      return this._collisions[point];
+   }
+   function checkTerrainHits(terrain)
+   {
+      this.localizeCollisionPoints();
+      this._collisions[LEFT] = false;
+      this._collisions[RIGHT] = false;
+      this._collisions[FRONT] = false;
+      this._collisions[REAR] = false;
+      var _loc4_ = this._collisionPoints[LEFT];
+      var _loc5_ = this._collisionPoints[RIGHT];
+      var _loc3_ = this._collisionPoints[FRONT];
+      var _loc2_ = this._collisionPoints[REAR];
+      if(CollisionDetection.pointHitTest(terrain,_loc4_.x,_loc4_.y))
+      {
+         this._mover.applyFriction(this.COLLISION_DECELERATION);
+         this._mover.rotation += this.SIDE_IMPACT;
+         this._collisions[LEFT] = true;
+      }
+      if(CollisionDetection.pointHitTest(terrain,_loc5_.x,_loc5_.y))
+      {
+         this._mover.applyFriction(this.COLLISION_DECELERATION);
+         this._mover.rotation -= this.SIDE_IMPACT;
+         this._collisions[RIGHT] = true;
+      }
+      if(CollisionDetection.pointHitTest(terrain,_loc3_.x,_loc3_.y))
+      {
+         this._mover.setVelocityByRotation(- this.COLLISION_SPEED);
+         this._collisions[FRONT] = true;
+      }
+      if(CollisionDetection.pointHitTest(terrain,_loc2_.x,_loc2_.y))
+      {
+         this._mover.setVelocityByRotation(this.COLLISION_SPEED);
+         this._collisions[REAR] = true;
+      }
+   }
+   function sync()
+   {
+      super.x = this._mover.x;
+      super.y = this._mover.y;
+      super.clip._rotation = this._mover.rotation;
+   }
+   function removeClip(clip)
+   {
+      clip.removeMovieClip();
+   }
+   function localizeCollisionPoints()
+   {
+      this._collisionPoints[LEFT] = this.LEFT_POINT.clone();
+      this._collisionPoints[RIGHT] = this.RIGHT_POINT.clone();
+      this._collisionPoints[FRONT] = this.FRONT_POINT.clone();
+      this._collisionPoints[REAR] = this.REAR_POINT.clone();
+      this._collisionPoints[LEFT_FRONT] = this.LEFT_FRONT_POINT.clone();
+      this._collisionPoints[RIGHT_FRONT] = this.RIGHT_FRONT_POINT.clone();
+      this._collisionPoints[LEFT_REAR] = this.LEFT_REAR_POINT.clone();
+      this._collisionPoints[RIGHT_REAR] = this.RIGHT_REAR_POINT.clone();
+      var _loc3_ = 0;
+      while(_loc3_ < this._collisionPoints.length)
+      {
+         super.clip.localToGlobal(this._collisionPoints[_loc3_]);
+         this._collisionPoints[_loc3_].x -= com.poptropica.models.PopModelConst.gameplayX;
+         this._collisionPoints[_loc3_].y -= com.poptropica.models.PopModelConst.gameplayY;
+         _loc3_ = _loc3_ + 1;
+      }
+   }
+   function set x(x)
+   {
+      super.x = x;
+      this._mover.x = x;
+   }
+   function set y(y)
+   {
+      super.y = y;
+      this._mover.y = y;
+   }
+   function set rotation(rotation)
+   {
+      super.clip._rotation = rotation;
+      this._mover.rotation = rotation;
+   }
+   function get mover()
+   {
+      return this._mover;
+   }
+   function set mover(mover)
+   {
+      this._mover = mover;
+   }
+}

@@ -1,0 +1,40 @@
+# Every push: the reconstruction still compiles to the original bytes, and generated files are current.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: { contents: read }
+env:
+  FFDEC_URL: https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.zip
+  FFDEC_SHA256: 91ca988d223ba111e0c73b70b2c4929e1d042083cae9c5be13bf605c5f5c2615
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { build: [as2, as3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/cache@v4
+        with:
+          path: .work/originals/${{ matrix.build }}.zip
+          key: ${{ matrix.build }}-${{ hashFiles('target.toml') }}
+      - run: python3 tools/fetch_originals.py ${{ matrix.build }}
+      - name: Generated files are current
+        run: |
+          python3 tools/inventory.py ${{ matrix.build }}
+          python3 tools/status.py
+          git diff --exit-code --stat
+      - run: python3 tests/test_early_island.py
+      - name: Source compiles to the original byte code
+        run: |
+          curl -sSfL -o /tmp/ffdec.zip "$FFDEC_URL"
+          echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c
+          unzip -q /tmp/ffdec.zip -d /tmp/ffdec
+          FFDEC=/tmp/ffdec/ffdec.jar python3 tests/swf/match.py check ${{ matrix.build }}

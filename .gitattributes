@@ -1,0 +1,3 @@
+# Byte for byte: some scripts hold carriage returns inside strings
+analysis/** -text linguist-generated
+src/as2/** -text

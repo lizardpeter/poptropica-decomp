@@ -1,0 +1,4 @@
+if(freezeControls == false)
+{
+   powerOff();
+}

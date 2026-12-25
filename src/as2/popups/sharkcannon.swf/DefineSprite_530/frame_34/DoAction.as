@@ -1,0 +1,4 @@
+if(sick)
+{
+   gotoAndPlay("sick");
+}

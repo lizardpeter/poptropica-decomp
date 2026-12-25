@@ -1,0 +1,2 @@
+shootDone();
+stop();

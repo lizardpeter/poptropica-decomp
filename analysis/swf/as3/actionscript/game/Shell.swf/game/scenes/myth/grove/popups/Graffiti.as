@@ -1,0 +1,111 @@
+package game.scenes.myth.grove.popups
+{
+   import ash.core.Entity;
+   import engine.components.Display;
+   import engine.creators.InteractionCreator;
+   import flash.display.DisplayObjectContainer;
+   import flash.display.MovieClip;
+   import flash.display.Sprite;
+   import game.data.TimedEvent;
+   import game.scenes.survival1.shared.components.BitmapClean;
+   import game.scenes.survival1.shared.systems.BitmapCleanSystem;
+   import game.ui.popup.Popup;
+   import game.util.AudioUtils;
+   import game.util.SceneUtil;
+   import org.osflash.signals.Signal;
+   
+   public class Graffiti extends Popup
+   {
+      
+      public var complete:Signal;
+      
+      public var startX:Number;
+      
+      public var startY:Number;
+      
+      private var _grafNum:int;
+      
+      public function Graffiti(grafNum:int, container:DisplayObjectContainer = null)
+      {
+         _grafNum = grafNum;
+         super(container);
+      }
+      
+      override public function destroy() : void
+      {
+         complete.removeAll();
+         complete = null;
+         super.destroy();
+      }
+      
+      override public function init(container:DisplayObjectContainer = null) : void
+      {
+         complete = new Signal();
+         super.darkenBackground = true;
+         super.groupPrefix = "scenes/myth/grove/";
+         super.init(container);
+         super.autoOpen = false;
+         load();
+      }
+      
+      override public function load() : void
+      {
+         super.loadFiles(["graffiti" + _grafNum + ".swf"],false,true,loaded);
+      }
+      
+      override public function loaded() : void
+      {
+         var number:int = 0;
+         super.screen = super.getAsset("graffiti" + _grafNum + ".swf",true) as MovieClip;
+         super.layout.centerUI(super.screen.content);
+         loadCloseButton();
+         super.loaded();
+         super.open();
+         this.setupCleaning();
+      }
+      
+      private function setupCleaning() : void
+      {
+         this.addSystem(new BitmapCleanSystem());
+         var entity:Entity = new Entity();
+         this.addEntity(entity);
+         var sprite:Sprite = this.convertToBitmapSprite(this.screen.content.graf).sprite;
+         var display:Display = new Display(sprite,sprite.parent);
+         entity.add(display);
+         InteractionCreator.addToEntity(entity,["down","up","releaseOutside"]);
+         var clean:BitmapClean = new BitmapClean(38,0.996);
+         clean.waitTime = 0.05;
+         clean.startCleaning.add(startCleaning);
+         clean.stopCleaning.add(stopCleaning);
+         clean.cleaned.add(onCleaned);
+         entity.add(clean);
+      }
+      
+      private function startCleaning(entity:Entity) : void
+      {
+         AudioUtils.play(this,"effects/myth_graffiti_wash_loop_01.mp3",1,true,["effects"]);
+      }
+      
+      private function stopCleaning(entity:Entity) : void
+      {
+         AudioUtils.stop(this,"effects/myth_graffiti_wash_loop_01.mp3");
+      }
+      
+      private function onCleaned(entity:Entity) : void
+      {
+         SceneUtil.lockInput(this);
+         SceneUtil.addTimedEvent(this,new TimedEvent(1,1,completeGraffiti));
+      }
+      
+      public function completeGraffiti() : void
+      {
+         complete.dispatch();
+      }
+      
+      public function getNumber() : int
+      {
+         return _grafNum;
+      }
+   }
+}
+

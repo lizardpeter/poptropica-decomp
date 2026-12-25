@@ -1,0 +1,1 @@
+Tail.tailAnimations.gotoAndPlay("land");

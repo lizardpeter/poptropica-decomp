@@ -1,0 +1,1 @@
+crystalCount = 0;

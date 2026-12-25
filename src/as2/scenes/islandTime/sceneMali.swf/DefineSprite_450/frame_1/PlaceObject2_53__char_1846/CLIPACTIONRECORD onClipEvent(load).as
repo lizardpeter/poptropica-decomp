@@ -1,0 +1,2 @@
+interaction = "none";
+isMasked = true;

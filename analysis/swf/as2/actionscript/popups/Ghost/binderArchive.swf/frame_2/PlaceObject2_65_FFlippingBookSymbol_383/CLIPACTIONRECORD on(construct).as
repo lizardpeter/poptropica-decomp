@@ -1,0 +1,29 @@
+on(construct){
+   pagesSet = [];
+   pagesSet[0] = "page0";
+   pagesSet[1] = "page1";
+   pagesSet[2] = "page2";
+   pagesSet[3] = "page3";
+   pagesSet[4] = "page4";
+   pagesSet[5] = "page5";
+   pagesSet[6] = "page6";
+   pagesSet[7] = "page7";
+   scaleContent = false;
+   firstPage = 0;
+   alwaysOpened = false;
+   autoFlip = 100;
+   flipOnClick = true;
+   staticShadowsDepth = 0;
+   shadowsDepth = 1;
+   moveSpeed = 5;
+   closeSpeed = 6;
+   gotoSpeed = 5;
+   flipSound = "";
+   pageBack = 16049348;
+   loadOnDemand = false;
+   cachePages = false;
+   extXML = "";
+   cacheSize = 20;
+   preloaderType = "Progress Bar";
+   userPreloaderId = "";
+}

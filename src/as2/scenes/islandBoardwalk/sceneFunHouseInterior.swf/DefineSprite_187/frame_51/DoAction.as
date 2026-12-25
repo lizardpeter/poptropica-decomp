@@ -1,0 +1,4 @@
+if(sliding)
+{
+   gotoAndPlay("ballpit");
+}

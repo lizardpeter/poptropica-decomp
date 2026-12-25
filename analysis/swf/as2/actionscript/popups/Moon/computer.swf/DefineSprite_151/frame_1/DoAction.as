@@ -1,0 +1,9 @@
+stop();
+if(_root.camera.scene.char.avatar.checkEvent("moon_vehicleDoorOpen"))
+{
+   gotoAndStop("fixed");
+}
+else
+{
+   _parent._parent._parent.FlashKnob();
+}

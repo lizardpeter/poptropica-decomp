@@ -1,0 +1,2 @@
+girlsOnly = True;
+questOnly = True;

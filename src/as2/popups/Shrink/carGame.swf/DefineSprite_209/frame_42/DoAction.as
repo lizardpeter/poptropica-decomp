@@ -1,0 +1,9 @@
+stop();
+if(this._parent.hitting)
+{
+   play();
+}
+else
+{
+   gotoAndStop(1);
+}

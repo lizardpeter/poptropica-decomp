@@ -1,0 +1,2 @@
+stop();
+eyelids.gotoAndPlay("swim");

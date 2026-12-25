@@ -1,0 +1,846 @@
+function dust()
+{
+   for(i = 0; i < 1; i++)
+   {
+      _loc3_ = _parent.attachMovie("Dust", "dust" + _parent.getNextHighestDepth(), _parent.getNextHighestDepth());
+      _loc3_.xVel = Math.random() * 4 - 2;
+      _loc3_.yVel = -Math.random() * 2 - 2;
+      _loc3_._x = this._x + Math.random() * this._width - this._width / 2;
+      _loc3_._y = this._y;
+      _loc3_._xscale = _loc3_._yscale = Math.random() * 50 + 50;
+   }
+}
+function movement()
+{
+   if(_parent.pausedGame == false)
+   {
+      if(currentHit != null)
+      {
+         ground = currentHit._y + (this._x - currentHit._x) * Math.tan(currentHit._rotation * 3.141592653589793 / 180);
+         this._x += speed * Math.cos(currentHit._rotation * 3.141592653589793 / 180);
+         if(Math.abs(currentHit.speed) > 0)
+         {
+            this._x += currentHit.speed;
+            groundClip.speed = speed + currentHit.speed;
+         }
+         else
+         {
+            groundClip.speed = speed;
+         }
+         this._rotation += (currentHit._rotation - this._rotation) / 4;
+      }
+      else
+      {
+         this._x += speed;
+         groundClip.speed = speed;
+      }
+      if(this._y + vSpeed < ground - 15)
+      {
+         if(vSpeed + vAccel < 30)
+         {
+            vSpeed += vAccel;
+         }
+         this._y += vSpeed;
+      }
+      else
+      {
+         this._y = ground;
+         vSpeed = 0;
+         speed *= drag;
+         if(showDust && Math.abs(speed) > 2)
+         {
+            dust();
+         }
+      }
+      if(Math.abs(speed) < 0.1)
+      {
+         speed = 0;
+      }
+      groundClip._x = this._x + (this.hit._height + 2) * Math.sin(this._rotation * 3.141592653589793 / 180);
+      groundClip._y = this._y - (this.hit._height + 2) * Math.cos(this._rotation * 3.141592653589793 / 180);
+      groundClip._rotation = this._rotation;
+   }
+}
+function hitTests()
+{
+   if(_parent.pausedGame == false && (Math.abs(speed) > 0 || Math.abs(vSpeed) > 0 || Math.abs(currentHit.speed) > 0) || isPlayer && _parent.useMouse != true || init)
+   {
+      for(var _loc4_ in _parent)
+      {
+         _loc3_ = _parent[_loc4_];
+         if(_loc3_.id == "hit" && _loc3_ != this)
+         {
+            switch(_loc3_.funcName)
+            {
+               case "ceilingHit":
+                  ceilingHit(_loc3_);
+                  continue;
+                  break;
+               case "enemyHit":
+                  enemyHit(_loc3_, _loc3_.hitSpin, _loc3_.hitVSpeed, _loc3_.hitSpeed, _loc3_.comicSound);
+                  continue;
+                  break;
+               case "itemHit":
+                  itemHit(_loc3_);
+                  continue;
+                  break;
+               case "objectHit":
+                  objectHit(_loc3_);
+                  continue;
+                  break;
+               case "springLineHit":
+                  springLineHit(_loc3_, _loc3_.radius, _loc3_.lineColor);
+                  continue;
+                  break;
+               case "wallHit":
+                  wallHit(_loc3_);
+                  continue;
+            }
+            if(_loc3_.hitTest(this.coordinates.x, this.coordinates.y, true))
+            {
+               switch(_loc3_.funcName)
+               {
+                  case "climbHit":
+                     climbHit(_loc3_);
+                     break;
+                  case "climbTopHit":
+                     climbTopHit(_loc3_);
+                     break;
+                  case "cloudHit":
+                     cloudHit(_loc3_, _loc3_.friction);
+                     break;
+                  case "exitHit":
+                     exitHit(_loc3_);
+                     break;
+                  case "floatHit":
+                     floatHit(_loc3_);
+                     break;
+                  case "groundHit":
+                     groundHit(_loc3_, _loc3_.friction);
+                     break;
+                  case "platformHit":
+                     platformHit(_loc3_, _loc3_.friction);
+                     break;
+                  case "platformMovingHit":
+                     platformHit(_loc3_, _loc3_.friction);
+                     break;
+                  case "riverHit":
+                     riverHit(_loc3_);
+                     break;
+                  case "splashHit":
+                     splashHit(_loc3_, _loc3_.offset, _loc3_.num);
+                     break;
+                  case "springHit":
+                     springHit(_loc3_, _loc3_.vSpeed);
+                     break;
+                  case "swimHit":
+                     swimHit(_loc3_);
+                     break;
+                  case "teleportHit":
+                     teleportHit(_loc3_, _loc3_.xPos, _loc3_.yPos);
+                     break;
+                  case "wallAngleHit":
+                     wallAngleHit(_loc3_);
+                     break;
+                  case "windColumnHit":
+                     windColumnHit(_loc3_);
+               }
+            }
+            else if(currentHit == _loc3_)
+            {
+               switch(_loc3_.funcName)
+               {
+                  case "cloudHit":
+                     cloudOff();
+                     break;
+                  case "groundHit":
+                     platformOff();
+                     break;
+                  case "platformHit":
+                     platformOff();
+                     break;
+                  case "platformMovingHit":
+                     platformMovingOff(_loc3_);
+                     break;
+                  case "platformTurningHit":
+                     platformOff();
+                     break;
+                  case "swimHit":
+                     platformOff();
+               }
+            }
+            else if(currentSpecialHit == _loc3_)
+            {
+               switch(_loc3_.funcName)
+               {
+                  case "climbHit":
+                     climbOff();
+                     break;
+                  case "cloudHit":
+                     cloudOff();
+                     break;
+                  case "floatHit":
+                     floatOff();
+                     break;
+                  case "riverHit":
+                     floatOff();
+                     break;
+                  case "splashHit":
+                     currentSpecialHit = null;
+                     break;
+                  case "springLineHit":
+                     springLineOff();
+                     break;
+                  case "windColumnHit":
+                     floatOff();
+               }
+            }
+         }
+      }
+   }
+}
+function ceilingHit(hitClip)
+{
+   if(this.vSpeed < 0 && hitClip.hitTest(this.hit))
+   {
+      this.vSpeed = 5;
+      thud();
+   }
+}
+function climbHit(hitClip)
+{
+   if(!this.hurting && !this.dontClimb && (this.rolling || this.jumping || this.upIsDown || this.downIsDown || hitClip._rotation != 0))
+   {
+      if(hitClip.base)
+      {
+         this.climbBase = true;
+      }
+      else
+      {
+         this.climbBase = false;
+      }
+      currentSpecialHit = hitClip;
+      this.canClimb = true;
+      hitClip.climbX = hitClip._x - (this._y - hitClip._y) * Math.tan(hitClip._rotation * 3.141592653589793 / 180);
+      this.avatar._rotation = this.charScale / this._xscale * hitClip._rotation;
+      if(this.upIsDown || this.downIsDown || hitClip._rotation != 0)
+      {
+         this._x += (hitClip.climbX - this._x) / 4;
+      }
+      if(this.jumping && this.climbBase == false)
+      {
+         this.climb();
+         this._x = hitClip.climbX;
+      }
+      if(this.rolling)
+      {
+         this.climbDown();
+         this._x = hitClip.climbX;
+      }
+   }
+}
+function climbOff()
+{
+   currentSpecialHit = null;
+   this.canClimb = false;
+   this.climbing = false;
+   if(this.charState == "climb" || this.charState == "climbDown")
+   {
+      this.charState = null;
+   }
+}
+function cloudHit(hitClip, friction)
+{
+   if(this.vSpeed > 18 && this.springing == false)
+   {
+      this.springing = true;
+      this.avatar.gotoAndPlay("falling");
+   }
+   if(springing)
+   {
+      currentSpecialHit = hitClip;
+      this.vSpeed *= 0.8;
+      hitClip.delY = this._y - hitClip._y;
+      this.vAccel = -hitClip.delY / 20 - _parent.gravity;
+   }
+   else if(this.vSpeed >= 0)
+   {
+      currentHit = hitClip;
+      this.drag = friction;
+   }
+}
+function cloudOff(hitClip)
+{
+   currentSpecialHit = null;
+   currentHit = null;
+   this.ground = _parent.baseGround;
+   this.vAccel = _parent.gravity;
+   this.springing = false;
+}
+function climbTopHit(hitClip)
+{
+   if(this.jumping == false && this.dropping == false)
+   {
+      this.climbing = false;
+      this.ground = _parent.baseGround;
+      this.jumping = true;
+      this.charState = "jump";
+      this.avatar.gotoAndPlay("climbtop");
+      this.vSpeed = -15;
+   }
+}
+function enemyHit(hitClip, hitSpin, hitVSpeed, hitSpeed, comicSound) /*: 9 4 8 7 6 5 */
+{
+   if(this.isPlayer && this.charState != "smashed" && !this.hurting && hitClip.hit.hitTest(this.avatar.hit))
+   {
+      hitClip.chooseTarget();
+      this.hurting = true;
+      this.ground = _parent.baseGround;
+      this.jumping = true;
+      this.charState = "jump";
+      this.avatar.gotoAndPlay("hurt");
+      if(hitSpin != 0)
+      {
+         this.spin = hitSpin;
+      }
+      if(hitVSpeed != 0)
+      {
+         this.vSpeed = hitVSpeed;
+      }
+      if(this._x < hitClip._x + hitClip.hit._x)
+      {
+         this.speed = -hitSpeed;
+      }
+      else
+      {
+         this.speed = hitSpeed;
+      }
+      if(comicSound != null && comicSound != undefined)
+      {
+         _root.showSound(comicSound, this._x, this._y - 50);
+      }
+   }
+}
+function hitChar(hitSpin, hitVSpeed, hitSpeed, comicSound) /*: 8 6 5 7 4 */
+{
+   this.hurting = true;
+   this.ground = _parent.baseGround;
+   this.jumping = true;
+   this.charState = "jump";
+   this.avatar.gotoAndPlay("hurt");
+   if(hitSpin != 0)
+   {
+      this.spin = hitSpin;
+   }
+   if(hitVSpeed != 0)
+   {
+      this.vSpeed = hitVSpeed;
+   }
+   this.speed = hitSpeed;
+   if(comicSound != null && comicSound != undefined)
+   {
+      _root.showSound(comicSound, this._x, this._y - 50);
+   }
+}
+function loadScene(sceneName, xPos, yPos, islandName) /*: 7 5 6 4 3 */
+{
+   if(islandName == undefined)
+   {
+      islandName = _root.island;
+   }
+   if(this.avatar.isRegistred())
+   {
+      this.avatar.updateIslandData(islandName, Delegate.create(this, loadSceneInternal, sceneName, xPos, yPos, islandName));
+   }
+   else
+   {
+      loadSceneInternal(sceneName, xPos, yPos, islandName);
+   }
+}
+function loadSceneInternal(sceneName, xPos, yPos, islandName) /*: 9 5 8 7 6 */
+{
+   this.avatar.checkLSOStoreResult(this.avatar.FunBrain_so.flush(), "SceneLoad");
+   var _loc3_ = "POST";
+   var _loc4_ = "base.php";
+   if(_root._url.substr(0, _root._url.indexOf(":")) == "file" || _root._url.substr(0, _root._url.indexOf(".")) == "http://feta" || _root._url.substr(0, _root._url.indexOf(".")) == "http://localhost/pop/base")
+   {
+      _loc3_ = "GET";
+      _loc4_ = "base.html";
+   }
+   this.avatar.FunBrain_so.data[sceneName + "xPos"] = xPos;
+   this.avatar.FunBrain_so.data[sceneName + "yPos"] = yPos;
+   this.createEmptyMovieClip("loader_mc", this.getNextHighestDepth());
+   if(islandName == undefined)
+   {
+      islandName = _root.island;
+   }
+   loader_mc.room = sceneName;
+   loader_mc.island = islandName;
+   loader_mc.getURL(_loc4_, "_self", _loc3_);
+}
+function exitRoom(clip)
+{
+   if(this.avatar.isRegistred())
+   {
+      _loc3_ = clip.island;
+      if(_loc3_ == undefined)
+      {
+         _loc3_ = _root.island;
+      }
+      this.avatar.updateIslandData(_loc3_, Delegate.create(this, exitRoomInternal, clip));
+   }
+   else
+   {
+      exitRoomInternal(clip);
+   }
+}
+function exitRoomInternal(clip)
+{
+   if(this.isPlayer)
+   {
+      this.avatar.checkLSOStoreResult(this.avatar.FunBrain_so.flush(), "ExitRoom");
+      if(_root.server)
+      {
+         _root.server.close();
+      }
+      if(!_root.camera.scene.pausedGame)
+      {
+         _root.pauseGame();
+      }
+      _root.takeClick._visible = true;
+      _loc4_ = clip.island;
+      if(_loc4_ == undefined)
+      {
+         _loc4_ = _root.island;
+      }
+      _loc5_ = "POST";
+      _loc6_ = "base.php";
+      if(_root._url.substr(0, _root._url.indexOf(":")) == "file" || _root._url.substr(0, _root._url.indexOf(".")) == "http://feta" || _root._url.substr(0, _root._url.indexOf(".")) == "http://localhost/pop/base")
+      {
+         _loc5_ = "GET";
+         _loc6_ = "base.html";
+      }
+      if(clip.desc == "leftAd")
+      {
+         this.avatar.FunBrain_so.data[this.avatar.FunBrain_so.data.leftExit[0] + "xPos"] = this.avatar.FunBrain_so.data.leftExit[1];
+         this.avatar.FunBrain_so.data[this.avatar.FunBrain_so.data.leftExit[0] + "yPos"] = this.avatar.FunBrain_so.data.leftExit[2];
+         this.createEmptyMovieClip("loader_mc", this.getNextHighestDepth());
+         loader_mc.room = this.avatar.FunBrain_so.data.leftExit[0];
+         loader_mc.island = _loc4_;
+         loader_mc.getURL(_loc6_, "_self", _loc5_);
+      }
+      else if(clip.desc == "rightAd")
+      {
+         this.avatar.FunBrain_so.data[this.avatar.FunBrain_so.data.rightExit[0] + "xPos"] = this.avatar.FunBrain_so.data.rightExit[1];
+         this.avatar.FunBrain_so.data[this.avatar.FunBrain_so.data.rightExit[0] + "yPos"] = this.avatar.FunBrain_so.data.rightExit[2];
+         this.createEmptyMovieClip("loader_mc", this.getNextHighestDepth());
+         loader_mc.room = this.avatar.FunBrain_so.data.rightExit[0];
+         loader_mc.island = _loc4_;
+         loader_mc.getURL(_loc6_, "_self", _loc5_);
+      }
+      else if(clip.desc[0].substr(0, 2) != "Ad")
+      {
+         this.avatar.FunBrain_so.data[_root.desc + "xPos"] = clip._x;
+         this.avatar.FunBrain_so.data[_root.desc + "yPos"] = clip._y - 30;
+         if(clip.desc[1] != undefined)
+         {
+            this.avatar.FunBrain_so.data[clip.desc[0] + "xPos"] = clip.desc[1];
+            this.avatar.FunBrain_so.data[clip.desc[0] + "yPos"] = clip.desc[2];
+         }
+         this.createEmptyMovieClip("loader_mc", this.getNextHighestDepth());
+         loader_mc.room = clip.desc[0];
+         loader_mc.island = _loc4_;
+         loader_mc.getURL(_loc6_, "_self", _loc5_);
+      }
+      else
+      {
+         this.avatar.FunBrain_so.data[clip.desc[0] + "xPos"] = clip.desc[1];
+         this.avatar.FunBrain_so.data[clip.desc[0] + "yPos"] = clip.desc[2];
+         this.avatar.FunBrain_so.data.leftExit = clip.leftExit;
+         this.avatar.FunBrain_so.data.rightExit = clip.rightExit;
+         this.createEmptyMovieClip("loader_mc", this.getNextHighestDepth());
+         loader_mc.room = clip.desc[0];
+         loader_mc.island = _loc4_;
+         loader_mc.getURL(_loc6_, "_self", _loc5_);
+      }
+      this.avatar.FunBrain_so.data.dir = Math.abs(this._xscale) / this._xscale;
+   }
+}
+function exitHit(hitClip)
+{
+   if(currentExitHit != hitClip)
+   {
+      currentExitHit = hitClip;
+      exitRoom(hitClip);
+   }
+}
+function floatHit(hitClip)
+{
+   currentSpecialHit = hitClip;
+   this.ground = _parent.baseGround;
+   this.jumping = true;
+   if(this.charState != "jump")
+   {
+      this.charState = "jump";
+      if(Math.abs(this.spin) > 0)
+      {
+         this.avatar.gotoAndStop("spinning");
+      }
+      else
+      {
+         this.avatar.gotoAndPlay("falling");
+      }
+   }
+   this.vAccel = _parent.gravity - (hitClip._height - (hitClip._y - this._y)) / 200 - this.vSpeed / 40;
+}
+function floatOff()
+{
+   currentSpecialHit = null;
+   this.vAccel = _parent.gravity;
+   this.ground = _parent.baseGround;
+}
+function groundHit(hitClip, friction) /*: 4 3 2 */
+{
+   if(this.vSpeed >= 0)
+   {
+      currentHit = hitClip;
+      this.drag = friction;
+   }
+}
+function itemHit(hitClip)
+{
+   if(_root.sceneIsVisible)
+   {
+      if(hitClip.hit.hitTest(this.hit) && !this.npc)
+      {
+         _loc4_ = hitClip.item;
+         this.avatar.getItem(_loc4_);
+         _root.pickedItem = _loc4_;
+         _root.popup("getcard.swf");
+         if(hitClip.getItemFunction)
+         {
+            hitClip.getItemFunction();
+         }
+         if(_loc4_ == 5)
+         {
+            this.avatar.packFrame = "jet";
+            this.avatar.setParts();
+            this.avatar.savePartsToSO();
+         }
+         hitClip._visible = false;
+         hitClip.id = null;
+         hitClip.removeMovieClip();
+      }
+   }
+}
+function objectHit(hitClip)
+{
+   if(currentHit != hitClip.groundClip && hitClip.hit.hitTest(this.hit))
+   {
+      currentObjectHit = hitClip;
+      if(this._x > hitClip._x && this.speed < 0)
+      {
+         this._x += (hitClip._x + (hitClip.hit._width / 2 - 1) + (this.hit._width / 2 - 1) - this._x) / 4;
+         this.pushLeft = true;
+         hitClip.speed = this.speed;
+      }
+      else if(this._x <= hitClip._x && this.speed > 0)
+      {
+         this._x += (hitClip._x - (hitClip.hit._width / 2 - 1) - (this.hit._width / 2 - 1) - this._x) / 4;
+         this.pushRight = true;
+         hitClip.speed = this.speed;
+      }
+   }
+   else if(currentObjectHit == hitClip)
+   {
+      currentObjectHit = null;
+      this.pushLeft = this.pushRight = false;
+   }
+}
+function platformHit(hitClip, friction) /*: 4 3 2 */
+{
+   if(this.vSpeed >= 0 && !this.dropping)
+   {
+      currentHit = hitClip;
+      if(!this.targetPlayer.engaged)
+      {
+         this.drag = friction;
+      }
+      this.swimming = false;
+   }
+}
+function platformOff()
+{
+   currentHit = null;
+   this.ground = _parent.baseGround;
+   this.swimming = false;
+}
+function platformMovingOff(hitClip)
+{
+   currentHit = null;
+   this.speed += hitClip.speed;
+   this.ground = _parent.baseGround;
+}
+function riverHit(hitClip)
+{
+   if(currentSpecialHit != hitClip)
+   {
+      splash(40, 30);
+      currentSpecialHit = hitClip;
+      this.ground = _parent.baseGround;
+      this.jumping = true;
+      this.avatar.gotoAndPlay("falling");
+      this.vAccel = 0;
+      this.spin = 0;
+   }
+   this.speed += (hitClip.speed - this.speed) / 4;
+   this._rotation += (10 * Math.cos(0.02 * (this._x - hitClip._x)) - this._rotation) / 8;
+   this.avatar._rotation += -this.avatar._rotation / 8;
+   if(this.upIsDown)
+   {
+      this.vSpeed = -22;
+      this.avatar.gotoAndPlay("falling");
+      this.airControl = true;
+   }
+   else
+   {
+      this.airControl = false;
+      this.vSpeed = 0;
+      this._y += (4 * (this.hit._height - 55) - 20 + hitClip._y + 10 * Math.sin(0.02 * (this._x - hitClip._x)) - this._y) / 8;
+   }
+}
+function splashHit(hitClip, offset, num) /*: 4 1 3 2 */
+{
+   if(currentSpecialHit != hitClip)
+   {
+      splash(offset, num);
+      currentSpecialHit = hitClip;
+   }
+}
+function springHit(hitClip, bounce)
+{
+   if(this.vSpeed >= 0)
+   {
+      this.ground = _parent.baseGround;
+      this.jumping = true;
+      this.charState = "jump";
+      if(Math.abs(this.spin) > 0)
+      {
+         this.avatar.gotoAndStop("spinning");
+      }
+      else
+      {
+         this.avatar.gotoAndPlay("falling");
+      }
+      this._y = hitClip._y + (this._x - hitClip._x) * Math.tan(hitClip._rotation * 3.141592653589793 / 180);
+      this.vSpeed = bounce;
+      hitClip.bounceFunction();
+   }
+}
+function springLineHit(hitClip, radius, lineColor)
+{
+   if(radius == undefined)
+   {
+      radius = 100;
+   }
+   if(lineColor == undefined)
+   {
+      lineColor = 16777215;
+   }
+   if(hitClip.hit.hitTest(this.coordinates.x, this.coordinates.y, true))
+   {
+      falling = true;
+      currentSpecialHit = hitClip;
+      hitClip.delX = this._x - hitClip._x;
+      hitClip.delY = this._y - hitClip._y;
+      this.vAccel = -hitClip.delY / 20 - _parent.gravity;
+      hitClip.spinChange = 90 - Math.abs(Math.abs(this.avatar._rotation) - 90);
+      this.avatar._y = this.avatarStartY + hitClip.spinChange / 3;
+      if(this.avatar._rotation > 0 && this.spin + hitClip.spinChange / 30 < 30)
+      {
+         this.spin += hitClip.spinChange / 30;
+      }
+      else if(this.avatar._rotation < 0 && this.spin - hitClip.spinChange / 30 > -30)
+      {
+         this.spin -= hitClip.spinChange / 30;
+      }
+      else if(this.avatar._rotation == 0)
+      {
+         this.spin += Math.random() * 2 - 1;
+      }
+      if(this.springing == false)
+      {
+         this.springing = true;
+         this.avatar.gotoAndPlay("falling");
+      }
+      if(Math.abs(this.avatar._rotation) > 0)
+      {
+         hitClip.spread = 10 + hitClip.spinChange / 3;
+      }
+      else
+      {
+         hitClip.spread = 10;
+      }
+      hitClip.hit.clear();
+      hitClip.hit.lineStyle(3, lineColor);
+      hitClip.hit.beginFill(lineColor, 0);
+      hitClip.hit.moveTo(-radius, 0);
+      hitClip.hit.lineTo((hitClip.delX - hitClip.spread - radius) / 2, (hitClip.delY + 2) / 2);
+      hitClip.hit.curveTo(hitClip.delX - hitClip.spread, hitClip.delY + 2, hitClip.delX, hitClip.delY + 2);
+      hitClip.hit.curveTo(hitClip.delX + hitClip.spread, hitClip.delY + 2, (hitClip.delX + hitClip.spread + radius) / 2, (hitClip.delY + 2) / 2);
+      hitClip.hit.lineTo(radius, 0);
+      hitClip.hit.lineStyle(3, lineColor, 0);
+      hitClip.hit.endFill();
+      for(var _loc6_ in hitClip)
+      {
+         _loc5_ = hitClip[_loc6_];
+         if(_loc5_ instanceof MovieClip && _loc5_ != hitClip.hit)
+         {
+            if(_loc5_._x < hitClip.delX)
+            {
+               _loc5_._y = hitClip.delY * (_loc5_._x + radius) / (hitClip.delX + radius);
+               _loc5_._rotation = Math.atan(hitClip.delY / (hitClip.delX + radius)) * 180 / 3.141592653589793;
+            }
+            else
+            {
+               _loc5_._y = hitClip.delY * (_loc5_._x - radius) / (hitClip.delX - radius);
+               _loc5_._rotation = Math.atan(hitClip.delY / (hitClip.delX - radius)) * 180 / 3.141592653589793;
+            }
+         }
+      }
+   }
+   else if(currentSpecialHit == hitClip)
+   {
+      currentSpecialHit = null;
+      this.vAccel = _parent.gravity;
+      this.springing = false;
+      hitClip.hit.clear();
+      hitClip.hit.lineStyle(3, lineColor);
+      hitClip.hit.moveTo(-radius, 0);
+      hitClip.hit.lineTo(radius, 0);
+      for(var _loc6_ in hitClip)
+      {
+         _loc5_ = hitClip[_loc6_];
+         if(_loc5_ instanceof MovieClip && _loc5_ != hitClip.hit)
+         {
+            _loc5_._y = 0;
+            _loc5_._rotation = 0;
+         }
+      }
+   }
+}
+function swimHit(hitClip)
+{
+   if(currentHit != hitClip)
+   {
+      splash(40, 30);
+      currentHit = hitClip;
+      this.swimming = true;
+      this.drag = baseDrag;
+   }
+}
+function teleportHit(hitClip, xPos, yPos) /*: 4 0 3 2 */
+{
+   this._x = xPos;
+   this._y = yPos;
+   this.speed = 0;
+   this.vSpeed = 1;
+   this.airControl = false;
+}
+function wallAngleHit(hitClip)
+{
+   radians = hitClip._rotation * 3.141592653589793 / 180;
+   tangent = Math.tan(radians);
+   if(this.speed <= 0 && this._x > hitClip._x - (this._y - hitClip._y) * tangent)
+   {
+      this._x = hitClip._x - (this._y - hitClip._y) * tangent + hitClip._xscale / 2 * Math.cos(radians);
+      this.pushLeft = true;
+      this.speed = 0;
+      this.accel = 0;
+   }
+   else if(this.speed >= 0 && this._x <= hitClip._x - (this._y - hitClip._y) * tangent)
+   {
+      this._x = hitClip._x - (this._y - hitClip._y) * tangent - hitClip._xscale / 2 * Math.cos(radians);
+      this.pushRight = true;
+      this.speed = 0;
+      this.accel = 0;
+   }
+}
+function wallHit(hitClip)
+{
+   if(hitClip.hitTest(this.hit))
+   {
+      currentWallHit = hitClip;
+      if(this._x > hitClip._x && (this.speed < 0 || currentHit.speed < 0))
+      {
+         this._x = hitClip._x + (hitClip._width / 2 - 1) + (this.hit._width / 2 - 1);
+         this.pushLeft = true;
+         this.speed = 0;
+         this.accel = 0;
+      }
+      else if(this._x <= hitClip._x && (this.speed > 0 || currentHit.speed > 0))
+      {
+         this._x = hitClip._x - (hitClip._width / 2 - 1) - (this.hit._width / 2 - 1);
+         this.pushRight = true;
+         this.speed = 0;
+         this.accel = 0;
+      }
+      if(jumping)
+      {
+         avatar.head._x = avatar.neck._x - 17;
+         avatar.hair._x = avatar.head._x + 11;
+      }
+   }
+   else if(currentWallHit == hitClip)
+   {
+      currentWallHit = null;
+      this.pushLeft = this.pushRight = false;
+   }
+}
+function windColumnHit(hitClip)
+{
+   currentSpecialHit = hitClip;
+   this.ground = _parent.baseGround;
+   this.jumping = true;
+   if(this.charState != "jump")
+   {
+      this.charState = "jump";
+      if(Math.abs(this.spin) > 0)
+      {
+         this.avatar.gotoAndStop("spinning");
+      }
+      else
+      {
+         this.avatar.gotoAndPlay("falling");
+      }
+   }
+   if(currentHit != null)
+   {
+      this.vSpeed = -10;
+   }
+   this.vAccel = _parent.gravity - 3 + (hitClip._y - this._y) / hitClip._height * 3;
+}
+vSpeed = 0;
+vAccel = 1.5;
+if(startFalling)
+{
+   ground = _parent.baseGround;
+}
+else
+{
+   ground = this._y;
+}
+var isObject = true;
+dropping = false;
+speed = 0;
+drag = baseDrag;
+var coordinates = new Object();
+var currentHit = null;
+var currentHit = null;
+var currentSpecialHit = null;
+var currentExitHit = null;
+var currentObjectHit = null;
+var currentWallHit = null;
+id = "hit";
+funcName = "objectHit";
+stop();

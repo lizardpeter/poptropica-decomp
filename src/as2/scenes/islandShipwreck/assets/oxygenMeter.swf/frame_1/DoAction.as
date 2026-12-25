@@ -1,0 +1,1 @@
+overlay._visible = false;

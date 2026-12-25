@@ -1,0 +1,1 @@
+#linkage "spottedGoat" code.Goat

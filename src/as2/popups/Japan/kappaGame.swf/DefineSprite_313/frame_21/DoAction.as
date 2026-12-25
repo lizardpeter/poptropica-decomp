@@ -1,0 +1,2 @@
+hole.holeBlocked();
+stop();

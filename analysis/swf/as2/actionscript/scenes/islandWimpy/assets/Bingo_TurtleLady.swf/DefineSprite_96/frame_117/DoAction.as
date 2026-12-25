@@ -1,0 +1,1 @@
+Lhand.gotoAndPlay("handStomp");

@@ -1,0 +1,2 @@
+gotoAndStop("flying");
+play();

@@ -1,0 +1,2 @@
+stop();
+rocket.gotoAndStop("stand");

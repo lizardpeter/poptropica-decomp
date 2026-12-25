@@ -1,0 +1,1 @@
+lampMC.lamp.gotoAndStop("lit");

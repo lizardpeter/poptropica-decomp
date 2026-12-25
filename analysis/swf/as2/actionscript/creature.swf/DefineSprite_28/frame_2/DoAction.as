@@ -1,0 +1,11 @@
+stop();
+setParts();
+walk(foot1,leg1);
+walk(foot2,leg2);
+swing(hand1,arm1);
+swing(hand2,arm2);
+follow(head,neck,-40,-55,1.4,0.4);
+follow(hair,head,11,-10,1.5,0.35);
+follow(pack,body,15,-10,1.3,0.6);
+follow(item,head,-10,50,1.5,0.35);
+avatarReady = true;

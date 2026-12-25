@@ -1,0 +1,4 @@
+startBtn.onRelease = function()
+{
+   nextFrame();
+};

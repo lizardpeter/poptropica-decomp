@@ -1,0 +1,21 @@
+function init()
+{
+   btnStart.onRelease = function()
+   {
+      _root.camera.scene.startSearch();
+   };
+}
+_root.useArrow();
+init();
+_alpha = 0;
+onEnterFrame = function()
+{
+   if(_alpha < 100)
+   {
+      _alpha += 10;
+   }
+   else
+   {
+      delete onEnterFrame;
+   }
+};

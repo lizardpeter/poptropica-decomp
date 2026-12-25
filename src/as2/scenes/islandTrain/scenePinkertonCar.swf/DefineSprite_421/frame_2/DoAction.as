@@ -1,0 +1,1 @@
+canDrop.gotoAndPlay(2);

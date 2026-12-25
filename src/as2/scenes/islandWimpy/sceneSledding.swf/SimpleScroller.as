@@ -1,0 +1,1 @@
+Object.registerClass("SimpleScroller", SimpleScroller);

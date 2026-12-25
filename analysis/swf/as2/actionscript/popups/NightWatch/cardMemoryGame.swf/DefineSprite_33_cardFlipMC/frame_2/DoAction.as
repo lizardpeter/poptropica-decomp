@@ -1,0 +1,1 @@
+cardFrontMC._visible = false;

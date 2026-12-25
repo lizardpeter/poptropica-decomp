@@ -1,0 +1,1 @@
+code.ImmunityInterface.getInstance().setInstance();

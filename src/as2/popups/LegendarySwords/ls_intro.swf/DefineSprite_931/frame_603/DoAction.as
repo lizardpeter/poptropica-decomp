@@ -1,0 +1,1 @@
+planet.gotoAndStop(2);

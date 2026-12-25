@@ -1,0 +1,13 @@
+scene = _root.camera.scene;
+copy = scene.attachMovie("ExitClick","adHit" + scene.getNextHighestDepth(),scene.getNextHighestDepth());
+copy._x = scene.shipLoader._x + _parent.dir * this._x;
+copy._y = scene.shipLoader._y + this._y;
+copy._rotation = this._rotation;
+copy._xscale = this._xscale;
+copy._yscale = this._yscale;
+copy.desc = this.desc;
+copy.labelText = this.labelText;
+copy.angle = this.angle;
+copy._alpha = 0;
+this._visible = false;
+_parent.startRock(copy);

@@ -1,0 +1,1 @@
+cardInterface.init();

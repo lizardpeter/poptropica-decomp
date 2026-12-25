@@ -1,0 +1,2 @@
+stop();
+trace(this);

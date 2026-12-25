@@ -1,0 +1,1 @@
+Rhand.gotoAndPlay("fingers");

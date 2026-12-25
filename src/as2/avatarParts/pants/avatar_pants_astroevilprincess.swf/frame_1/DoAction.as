@@ -1,0 +1,2 @@
+pantsColor = null;
+girlsOnly = true;

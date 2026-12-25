@@ -1,0 +1,14 @@
+scene = _root.camera.scene;
+copy = scene.attachMovie("ExitClick", this._name, scene.getNextHighestDepth());
+copy._x = scene.rowboat._x + _parent.dir * this._x;
+copy._y = scene.rowboat._y + this._y;
+copy._rotation = this._rotation;
+copy._xscale = this._xscale;
+copy._yscale = this._yscale;
+copy.desc = this.desc;
+copy.scale = this.scale;
+copy.labelText = this.labelText;
+copy.angle = this.angle;
+copy._alpha = 0;
+this._visible = false;
+copy.onEnterFrame = _parent.moveHit;

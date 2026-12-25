@@ -1,0 +1,34 @@
+var pt0 = new flash.geom.Point(0, -50);
+var pt1 = new flash.geom.Point(0, -150);
+var pt2 = new flash.geom.Point(0, -250);
+var pt3 = new flash.geom.Point(0, -350);
+var ptA = new flash.geom.Point();
+var ptB = new flash.geom.Point();
+var ptC = new flash.geom.Point();
+factor = 20;
+t = 0;
+onEnterFrame = function()
+{
+   t += 0.03;
+   pt0.x = 20 * Math.sin(t + 3);
+   pt1.x = 40 * Math.sin(t + 2);
+   pt2.x = 60 * Math.sin(t + 1);
+   pt3.x = 80 * Math.sin(t);
+   ptA.x = (pt0.x + pt1.x) / 2;
+   ptA.y = (pt0.y + pt1.y) / 2;
+   ptB.x = (pt1.x + pt2.x) / 2;
+   ptB.y = (pt1.y + pt2.y) / 2;
+   ptC.x = (pt2.x + pt3.x) / 2;
+   ptC.y = (pt2.y + pt3.y) / 2;
+   clear();
+   lineStyle(5, 0);
+   moveTo(0, 0);
+   curveTo(pt0.x, pt0.y, ptA.x, ptA.y);
+   curveTo(pt1.x, pt1.y, ptB.x, ptB.y);
+   curveTo(pt2.x, pt2.y, ptC.x, ptC.y);
+   lineStyle(3, 13412454);
+   moveTo(0, 0);
+   curveTo(pt0.x, pt0.y, ptA.x, ptA.y);
+   curveTo(pt1.x, pt1.y, ptB.x, ptB.y);
+   curveTo(pt2.x, pt2.y, ptC.x, ptC.y);
+};

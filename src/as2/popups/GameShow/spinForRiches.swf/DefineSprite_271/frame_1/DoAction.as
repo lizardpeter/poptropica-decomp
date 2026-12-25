@@ -1,0 +1,1 @@
+num = this._name;

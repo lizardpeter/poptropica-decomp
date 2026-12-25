@@ -1,0 +1,2 @@
+isDown = true;
+delete onRelease;

@@ -1,0 +1,2 @@
+startCrouch();
+shakeScene(4);

@@ -1,0 +1,2 @@
+stop();
+bstate = 0;

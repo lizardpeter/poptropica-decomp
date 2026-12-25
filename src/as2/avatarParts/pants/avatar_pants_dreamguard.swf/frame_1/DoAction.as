@@ -1,0 +1,2 @@
+questOnly = true;
+pantsColor = null;

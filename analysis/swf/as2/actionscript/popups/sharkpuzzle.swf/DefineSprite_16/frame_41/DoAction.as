@@ -1,0 +1,10 @@
+stop();
+_root.camera.scene.char.avatar.completeEvent("openedTemple");
+_root.camera.scene.wallDoor.id = null;
+_root.camera.scene.wallExit._visible = true;
+_root.camera.scene.door.play();
+delete _root.camera.scene.btnPuzzle.onEnterFrame;
+_root.camera.scene.btnPuzzle._visible = false;
+_root.popupBack._visible = false;
+_root.unPauseGame();
+_root.popupClip.removeMovieClip();

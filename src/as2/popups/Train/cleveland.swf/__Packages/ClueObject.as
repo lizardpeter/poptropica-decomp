@@ -1,0 +1,6 @@
+class ClueObject
+{
+   function ClueObject()
+   {
+   }
+}

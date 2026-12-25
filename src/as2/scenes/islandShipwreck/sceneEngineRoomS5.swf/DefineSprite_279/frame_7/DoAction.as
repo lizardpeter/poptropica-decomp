@@ -1,0 +1,1 @@
+lEye.gotoAndPlay("close");

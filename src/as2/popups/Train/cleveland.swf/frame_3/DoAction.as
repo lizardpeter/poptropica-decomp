@@ -1,0 +1,1 @@
+chatPane._visible = true;

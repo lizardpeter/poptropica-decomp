@@ -1,0 +1,80 @@
+class Player extends CloudChar
+{
+   function Player()
+   {
+      super();
+   }
+   function init(s, z, pMgr) /*: 6 4 5 3 */
+   {
+      super.init(s, pMgr);
+      this.zeus = z;
+      this.myChar.avatar.loadPart("item", "poseidon");
+      this.myChar._x = this.myChar._y = 0;
+   }
+   function doStart()
+   {
+      delete this.myChar.avatar.item.active_obj.action;
+      this.enable();
+      this.onEnterFrame = this.doUpdate;
+   }
+   function doClick()
+   {
+      this.myChar.action("throw");
+      this.scene.makeBolt(this._x + this.myChar._x, this._y + this.myChar._y + this.midY, this.scene._xmouse - this._x, this.scene._ymouse - (this._y + this.midY));
+   }
+   function doHit()
+   {
+      this.myChar.hurting = true;
+      this.myChar.avatar.gotoAndPlay("hurt");
+   }
+   function doUpdate()
+   {
+      var _loc4_ = undefined;
+      var _loc3_ = undefined;
+      if(this.control == true)
+      {
+         this.doMouse();
+      }
+      else
+      {
+      }
+      this.vx *= 0.9;
+      this.vy *= 0.9;
+      this._x += this.vx;
+      this._y += this.vy;
+      super.doUpdate();
+   }
+   function doMouse()
+   {
+      var _loc2_ = this.scene._xmouse - this._x;
+      var _loc3_ = this.scene._ymouse - (this._y + this.midY);
+      this.vx += _loc2_ / 100;
+      this.vy += _loc3_ / 100;
+      if(_loc2_ > 0)
+      {
+         this.myChar._xscale = -this.myChar.charScale;
+      }
+      else
+      {
+         this.myChar._xscale = this.myChar.charScale;
+      }
+   }
+   function enableShots()
+   {
+      this.onMouseDown = this.doClick;
+   }
+   function disableShots()
+   {
+      delete this.onMouseDown;
+   }
+   function enable()
+   {
+      this.control = true;
+      this.onMouseDown = this.doClick;
+   }
+   function disable()
+   {
+      this.control = false;
+      delete this.onMouseDown;
+   }
+}

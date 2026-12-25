@@ -1,6 +1,6 @@
 # Poptropica client layout
 
-This document records layout facts that are useful for reverse-engineering strategy before a local corpus is ingested. It deliberately separates observed preservation/client structure from later semantic interpretation.
+How the files of each client generation are laid out. Collected before the packages were analysed; [builds](builds.md) has what was then measured.
 
 ## AS2 / AVM1 generation
 
