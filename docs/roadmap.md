@@ -10,5 +10,5 @@
    is gone.
 5. **ActionScript 3:** `game/Shell.swf`. `webkinz-reverse` has tools that compile ActionScript 3 and compare it
    (`tools/recon/`), the starting point here.
-6. **Enhanced build.** Native, without Flash. Scope and targets to be decided; `a-christmas-santa-decomp`,
-   `care-vtech-reverse` and `webkinz-reverse` do it in Rust with wgpu, for Windows and the web.
+6. **Enhanced build** ([`enhanced-rust/`](../enhanced-rust/README.md)): Early Poptropica can be played to the end, native and in a
+   browser. Next: sounds and the wardrobe, then the other islands one by one, each after its scripts are understood (3).

@@ -23,8 +23,9 @@ analysis/swf/<build>/index.tsv  GENERATED every script of every Flash movie, and
 analysis/swf/<build>/actionscript/  GENERATED each distinct script once, as <movie>/<script>
 records/scripts.tsv         status of each reconstructed script
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
+records/patches.tsv         every difference of the enhanced build from the original
 src/<build>/                faithful reconstruction, as <movie>/<script> (docs/as2c.md)
-enhanced-rust/              reserved for an enhanced build in Rust. The name enhanced/ is reserved for one in C++
+enhanced-rust/              the enhanced game in Rust with wgpu, native and web (its README.md). enhanced/ is reserved for C++
 evidence/                   findings as data, with their sources; schemas/ describes their form
 tests/swf/                  the test behind every `matches` (docs/verification.md)
 docs/<topic>.md             method notes and findings: topic names, never dates
@@ -39,7 +40,8 @@ A script that many movies share is stored once, under the first movie that has i
 ## Faithful and enhanced
 
 `src/` reproduces the original, bugs included. Never fix a bug there: add it to `records/bugs.tsv` and fix it in the enhanced
-build, with a row in `records/patches.tsv` (created with the first enhancement).
+build, with a row in `records/patches.tsv`: id (`P` + 4 digits), build, script, kind (`bugfix`, `security`, `modernize`,
+`feature`), description, test.
 
 `records/bugs.tsv`: id (`B` + 4 digits), build, script, kind (`security`, `crash`, `hang`, `logic`, `ub`, `robustness`,
 `limit`, `precision`, `performance`, `quality`), priority (`high`, `medium`, `low`), description, evidence, enhanced
