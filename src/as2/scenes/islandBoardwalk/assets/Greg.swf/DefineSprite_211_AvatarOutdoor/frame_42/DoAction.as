@@ -1,0 +1,4 @@
+if(!droppingDollar)
+{
+   gotoAndPlay("stand");
+}

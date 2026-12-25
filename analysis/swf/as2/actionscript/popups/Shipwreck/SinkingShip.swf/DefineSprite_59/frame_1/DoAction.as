@@ -1,0 +1,1 @@
+splashesArea._visible = false;

@@ -1,0 +1,4 @@
+if(attack)
+{
+   gotoAndPlay("flap");
+}

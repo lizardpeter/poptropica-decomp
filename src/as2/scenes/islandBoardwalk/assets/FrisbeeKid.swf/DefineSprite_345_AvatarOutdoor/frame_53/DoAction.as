@@ -1,0 +1,1 @@
+_parent.action("cry");

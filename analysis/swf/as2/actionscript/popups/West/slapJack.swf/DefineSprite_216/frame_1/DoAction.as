@@ -1,0 +1,1 @@
+cardGraphicMC.gotoAndStop("_JH");

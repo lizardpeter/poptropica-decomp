@@ -1,0 +1,122 @@
+function loadSharedContent()
+{
+   createEmptyMovieClip("sharedContent", getNextHighestDepth());
+   sharedContent.loadMovie("scenes/islandTrain/assets/sharedContent.swf");
+}
+function loadTrainData(charList)
+{
+   for(var _loc3_ = _root.popupBack.getDepth() - 1; _root.getInstanceAtDepth(_loc3_) != null; _loc3_--)
+   {
+   }
+   var _loc4_ = _root.createEmptyMovieClip("TrainDataClip", _loc3_);
+   this.TrainDataClip = _loc4_;
+   var loader = new MovieClipLoader();
+   loader.addListener(this);
+   loader.loadClip("./scenes/islandTrain/assets/trainData.swf", _loc4_);
+   this.onLoadInit = function()
+   {
+      loader.removeListener(this);
+      delete loader;
+      delete this.onLoadInit;
+      TrainDataClip.loadTrainChars(charList);
+   };
+}
+function trainDataLoaded(clueMgr)
+{
+   this.clueManager = clueMgr;
+   _root.nextFrame();
+}
+function addClue(id)
+{
+   this.clueManager.addClue(id);
+}
+function removeClue(id)
+{
+   this.clueManager.removeClue(id);
+}
+function clueActive(s)
+{
+   return this.clueManager.clueActive(s);
+}
+function clueFound(s)
+{
+   return this.clueManager.clueFound(s);
+}
+function loadBackdrop()
+{
+   createEmptyMovieClip("bdMoving", bd.getDepth());
+   var _loc2_ = new MovieClipLoader();
+   var _loc1_ = new Object();
+   _loc1_.onLoadInit = function()
+   {
+      bdMoving.loadBackdrop();
+   };
+   _loc2_.addListener(_loc1_);
+   _loc2_.loadClip("scenes/islandTrain/assets/backdropLoader.swf", bdMoving);
+}
+function stopTrain()
+{
+   bdMoving.stopTrain();
+}
+function initChars()
+{
+   char.createBackPlayer();
+   char.avatar.nextFrame();
+   loadTrainData([Anthony]);
+}
+function init()
+{
+   if(clueFound("PruneJuice"))
+   {
+      Anthony._visible = false;
+   }
+   else
+   {
+      setAnthony();
+   }
+}
+function init2()
+{
+}
+function setAnthony()
+{
+   Anthony.Static = false;
+   Anthony.maxLeft = 100;
+   Anthony.maxRight = 900;
+   onEnterFrame = function()
+   {
+      if(Anthony.speed == 0 && Math.random() * 150 < 1)
+      {
+         Anthony.avatar.gotoAndPlay("think");
+      }
+   };
+}
+baseGround = 448;
+gravity = 1.5;
+leftLimit = sizeGuide._x;
+rightLimit = Math.round(sizeGuide._width) + sizeGuide._x;
+upLimit = sizeGuide._y;
+downLimit = Math.round(sizeGuide._height) + sizeGuide._y;
+sizeGuide._visible = false;
+roomName = "Anthony Cabin";
+roomNo = 491;
+timesNum = 330;
+lemondeNum = 331;
+porterOutfitNum = 332;
+suffrageNum = 333;
+ticketNum = 334;
+keyNum = 335;
+grainyNum = 336;
+lockPickNum = 337;
+transformerSketchNum = 338;
+telegramNum = 339;
+pencilNum = 340;
+scissorsNum = 341;
+portersNotepadNum = 342;
+transformerNum = 343;
+teslasSketchNum = 344;
+medalNum = 1021;
+loadSharedContent();
+_root.makeBackground();
+_root.makeForeground();
+_root.loadSceneChars(0);

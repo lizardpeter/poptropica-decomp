@@ -1,0 +1,1 @@
+mapMC.gotoAndPlay("showIcons");

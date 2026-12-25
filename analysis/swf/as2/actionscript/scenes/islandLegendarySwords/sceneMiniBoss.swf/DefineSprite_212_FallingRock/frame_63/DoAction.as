@@ -1,0 +1,1 @@
+removeMovie(this);

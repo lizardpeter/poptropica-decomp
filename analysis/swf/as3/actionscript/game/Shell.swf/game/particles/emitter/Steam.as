@@ -1,0 +1,45 @@
+package game.particles.emitter
+{
+   import flash.geom.Point;
+   import org.flintparticles.common.actions.Age;
+   import org.flintparticles.common.counters.Steady;
+   import org.flintparticles.common.displayObjects.Dot;
+   import org.flintparticles.common.initializers.ImageClass;
+   import org.flintparticles.common.initializers.Lifetime;
+   import org.flintparticles.common.initializers.ScaleImageInit;
+   import org.flintparticles.twoD.actions.Accelerate;
+   import org.flintparticles.twoD.actions.Move;
+   import org.flintparticles.twoD.emitters.Emitter2D;
+   import org.flintparticles.twoD.initializers.Position;
+   import org.flintparticles.twoD.initializers.Velocity;
+   import org.flintparticles.twoD.zones.LineZone;
+   import org.flintparticles.twoD.zones.PointZone;
+   
+   public class Steam extends Emitter2D
+   {
+      
+      public function Steam()
+      {
+         super();
+      }
+      
+      public function init(param1:int) : void
+      {
+         super.counter = new Steady(1);
+         addInitializer(new ImageClass(Dot,[8],true));
+         addInitializer(new Position(new LineZone(new Point(-15,-5),new Point(15,5))));
+         addInitializer(new Velocity(new PointZone(new Point(75 * param1,-75))));
+         addInitializer(new ScaleImageInit(0.5,1));
+         addInitializer(new Lifetime(1.2,1.5));
+         addAction(new Age());
+         addAction(new Move());
+         addAction(new Accelerate(0,200));
+      }
+      
+      public function set rate(param1:int) : void
+      {
+         Steady(super.counter).rate = param1;
+      }
+   }
+}
+

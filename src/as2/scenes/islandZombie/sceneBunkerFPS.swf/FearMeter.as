@@ -1,0 +1,1 @@
+#linkage "FearMeter" LifeBar

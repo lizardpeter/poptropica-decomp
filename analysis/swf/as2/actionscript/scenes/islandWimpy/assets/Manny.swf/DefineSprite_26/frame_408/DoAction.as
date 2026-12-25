@@ -1,0 +1,2 @@
+gotoAndStop("blanket");
+play();

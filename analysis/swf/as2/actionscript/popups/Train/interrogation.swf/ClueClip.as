@@ -1,0 +1,1 @@
+Object.registerClass("ClueClip",ClueClip);

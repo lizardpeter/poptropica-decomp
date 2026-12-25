@@ -1,0 +1,3 @@
+nextFrame();
+setParts();
+avatarReady = true;

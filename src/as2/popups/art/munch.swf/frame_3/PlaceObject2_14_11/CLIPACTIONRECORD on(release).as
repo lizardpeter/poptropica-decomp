@@ -1,0 +1,1 @@
+getURL("http://www.factmonster.com/ce6/people/A0834425.html", "_blank");

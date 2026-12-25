@@ -1,0 +1,2 @@
+stop();
+delete onPress;

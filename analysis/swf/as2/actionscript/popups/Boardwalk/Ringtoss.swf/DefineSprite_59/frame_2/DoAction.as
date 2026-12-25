@@ -1,0 +1,1 @@
+ring.gotoAndStop(1);

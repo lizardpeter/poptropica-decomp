@@ -1,0 +1,1 @@
+startX = this._x;

@@ -1,0 +1,1 @@
+Object.registerClass("ToolTip",ToolTip);

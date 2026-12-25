@@ -1,0 +1,12 @@
+stop();
+item = 14;
+_parent.char.avatar.getItem(item);
+_root.pickedItem = item;
+_root.popup("getcard.swf");
+_parent.char1.targetFunction = null;
+_parent.char.avatar.completeEvent("madePotion");
+_parent.char.avatar.deleteItem(10);
+_parent.char.avatar.deleteItem(12);
+_parent.char.avatar.deleteItem(15);
+_parent.char1.interaction = "phrase";
+_parent.char1.talkyText = "There’s nothing else I can\ndo for you. Good luck!";

@@ -1,0 +1,2 @@
+hidePants = true;
+questOnly = true;

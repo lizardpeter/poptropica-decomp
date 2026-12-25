@@ -1,0 +1,2 @@
+stop();
+canLoad = 0;

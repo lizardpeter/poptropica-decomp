@@ -1,0 +1,2 @@
+mouthFrame = "angry";
+setParts();

@@ -1,0 +1,33 @@
+# What this repo reverses, and from which exact files. The originals are not in the repo: tools/fetch_originals.py
+# downloads the packages, checks them and lays them out in .work/originals/<build>/. Nothing is run.
+
+project = "poptropica"
+title = "Poptropica (Flash clients)"
+ffdec = "26.6.0"
+address_format = "<movie>/<script path>"
+
+# The classic client: ActionScript 2, islands up to Back Lot Island. The target.
+# Flashpoint's curation 1.2.0. Its edits are undone from the originals it kept (docs/builds.md).
+[[build]]
+id = "as2"
+kind = "retail"
+url = "https://archive.org/download/poptropica-gamezips/AS2/83e1b5e7-4282-4bbd-868e-dcfa965e4abf.zip"
+size = 218834123
+sha256 = "9d17bce55743ccef694f6ebb92ade30bfae17073ef1b6c12463e5e66186cc1cd"
+root = "content/www.poptropica.com"
+originals = "flashpoint/originalFiles"
+support = "flashpoint"
+# Edited by Flashpoint, original not kept: never a source.
+edited = ["items/item3233.swf"]
+
+# The later client: ActionScript 3 (game/Shell.swf plus XML data), with its own copy of the ActionScript 2 client.
+[[build]]
+id = "as3"
+kind = "retail"
+url = "https://archive.org/download/poptropica-gamezips/AS3/83e1b5e7-4282-4bbd-868e-dcfa965e4abf.zip"
+size = 668283991
+sha256 = "f8b653c31f56222f10105e3d3b774e8d1c13f7e35d8a01eaec53b10aa555f86d"
+root = "content/www.poptropica.com"
+originals = "flashpoint/originals"
+support = "flashpoint"
+edited = ["items/item3233.swf"]

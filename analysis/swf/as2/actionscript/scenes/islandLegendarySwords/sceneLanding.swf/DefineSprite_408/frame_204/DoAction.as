@@ -1,0 +1,2 @@
+rocket.door.play();
+stop();

@@ -1,0 +1,2 @@
+gotoAndStop("blow");
+play();

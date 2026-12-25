@@ -1,0 +1,1 @@
+balloon.graphic.gotoAndPlay("falling");

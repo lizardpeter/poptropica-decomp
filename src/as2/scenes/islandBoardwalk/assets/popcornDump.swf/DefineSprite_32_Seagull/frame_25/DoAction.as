@@ -1,0 +1,4 @@
+if(!startedDive)
+{
+   gotoAndPlay("fly");
+}

@@ -1,0 +1,2 @@
+hideShirt = true;
+hidePants = true;

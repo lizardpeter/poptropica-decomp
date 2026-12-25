@@ -1,0 +1,2 @@
+stop();
+wolf.gotoAndPlay("growl");

@@ -1,0 +1,245 @@
+function initCampaignVars()
+{
+   gCampaignName = _root.campaignVars.campaign_name;
+   gTrackingPixel = _root.campaignVars.impression_URL;
+   gMovieClickURL = _root.campaignVars.click_through_URL;
+   gClickURL = _root.campaignVars.click_through_URL;
+   gFile2 = _root.campaignVars.campaign_file2;
+   trace("*** initCampaignVars() ***");
+   trace("gCampaignName : " + gCampaignName);
+   trace("gTrackingPixel : " + gTrackingPixel);
+   trace("gMovieClickURL : " + gMovieClickURL);
+   trace("gClickURL : " + gClickURL);
+   trace("gFile2 : " + gFile2);
+}
+function setupPosters()
+{
+   poster.onRelease = function()
+   {
+      if(gIsBillboard)
+      {
+         _root.trackCampaign(gCampaignName,"ClickToSponsor","Posters","Billboard");
+      }
+      else
+      {
+         _root.trackCampaign(gCampaignName,"ClickToSponsor","Posters");
+      }
+      getURL(gMovieClickURL,"_blank");
+   };
+   poster.onRollOver = function()
+   {
+      _root.useArrow();
+   };
+}
+function setupQuiz(questionList)
+{
+   var _loc5_ = new Array();
+   var _loc6_;
+   var _loc4_ = 0;
+   quiz._visible = false;
+   i = 1;
+   var _loc3_;
+   while(i <= 9)
+   {
+      question = this["question" + i];
+      if(questionList)
+      {
+         _loc6_ = questionList[i - 1];
+         _loc5_ = [1,2,3];
+         ArrayUtils.shuffleArray(_loc5_);
+         question.textQ = _loc6_[0];
+         _loc3_ = 1;
+         while(_loc3_ < 4)
+         {
+            _loc4_ = _loc5_.pop();
+            question["text" + _loc4_] = _loc6_[_loc3_];
+            if(_loc3_ == 1)
+            {
+               question.correctNum = _loc4_;
+            }
+            _loc3_ = _loc3_ + 1;
+         }
+      }
+      question.num = i;
+      question.onRollOver = _root.useArrow;
+      question.onRelease = function()
+      {
+         if(!quiz._visible)
+         {
+            quiz.curNum = this.num;
+            quiz.correctNum = this.correctNum;
+            quiz.fldQ.htmlText = this.textQ;
+            quiz.fld1.htmlText = this.text1;
+            quiz.fld2.htmlText = this.text2;
+            quiz.fld3.htmlText = this.text3;
+            char.clickClipTarget(quizTarget);
+         }
+      };
+      i++;
+   }
+   quizTarget.targetFunction = function()
+   {
+      quiz.fadeIn();
+      char._xscale = - char.charScale;
+      if(!gStartedQuiz)
+      {
+         gStartedQuiz = true;
+         _root.trackCampaign(gCampaignName,"StartedArcadeGame");
+      }
+   };
+}
+function setupBillBoard()
+{
+   gIsBillboard = true;
+   _root.trackCampaign(gCampaignName,"VideoImpressions","Billboard");
+   clickURL.onRelease = function()
+   {
+      trace("clickURL.onRelease");
+      _root.trackCampaign(gCampaignName,"ClickToSponsor","Billboard");
+      getURL(gClickURL,"_blank");
+   };
+   clickURL.onRollOver = function()
+   {
+      _root.useArrow();
+   };
+}
+function loadVideo(noTrackingPixel, noResize, videoWidth, videoHeight, trackingPixel)
+{
+   if(Utils.isNull(gFile2))
+   {
+      videoContainer.play();
+   }
+   if(!noTrackingPixel)
+   {
+      sendTrackingPixel(trackingPixel);
+   }
+   var _loc1_ = new Object();
+   _loc1_.metadataReceived = function(eventObject)
+   {
+      if(!noResize)
+      {
+         videoContainer.video.setSize(videoContainer.video.preferredWidth,videoContainer.video.preferredHeight);
+      }
+      else if(videoHeight != undefined && videoWidth != undefined)
+      {
+         trace("ads : using custom video dimensions : " + videoWidth + "/" + videoHeight);
+         videoContainer.video.setSize(videoWidth,videoHeight);
+      }
+      videoContainer.video.play();
+   };
+   videoContainer.video.addEventListener("metadataReceived",_loc1_);
+   videoContainer.video.contentPath = gFile2;
+}
+function sendTrackingPixel(trackingPixel)
+{
+   var _loc1_ = gTrackingPixel;
+   if(!Utils.isNull(trackingPixel))
+   {
+      _loc1_ = trackingPixel;
+   }
+   if(!Utils.isNull(_loc1_))
+   {
+      trace("ads : Sending tracking pixel : " + _loc1_);
+      getURL("javascript: loadTrackingPixel(\'" + (_loc1_ + random(10000)) + "\')","");
+   }
+}
+function setupVideo(videoEventSubChoice)
+{
+   if(videoEventSubChoice != undefined)
+   {
+      gVideoEventSubChoice = videoEventSubChoice;
+   }
+   videoContainer.playButton.onRelease = videoStarted;
+   videoContainer.playButton.onRollOver = function()
+   {
+      _root.useArrow();
+   };
+}
+function videoStarted()
+{
+   trace("videoContainer.video.playButton.onRelease");
+   videoContainer.gotoAndStop("video");
+   if(gIsBillboard)
+   {
+      _root.trackCampaign(gCampaignName,"VideoClicked","Billboard");
+   }
+   else
+   {
+      _root.trackCampaign(gCampaignName,"VideoClicked",gVideoEventSubChoice);
+   }
+   videoContainer.video.complete = videoComplete;
+}
+function videoComplete()
+{
+   trace("videoContainer.video.complete");
+   if(gIsBillboard)
+   {
+      _root.trackCampaign(gCampaignName,"VideoComplete","Billboard");
+   }
+   else
+   {
+      _root.trackCampaign(gCampaignName,"VideoComplete",gVideoEventSubChoice);
+   }
+   videoContainer.gotoAndPlay("fade");
+}
+function videoTransitionComplete()
+{
+   videoContainer.videoButton.onRelease = function()
+   {
+      trace("videoContainer.videoButton.onRelease");
+      if(gIsBillboard)
+      {
+         _root.trackCampaign(gCampaignName,"ClickToSponsor","Video","Billboard");
+      }
+      else
+      {
+         _root.trackCampaign(gCampaignName,"ClickToSponsor","Video",gVideoEventSubChoice);
+      }
+      getURL(gClickURL,"_blank");
+   };
+   videoContainer.videoButton.onRollOver = function()
+   {
+      _root.useArrow();
+   };
+   videoContainer.replayButton.onRelease = function()
+   {
+      trace("videoContainer.video.replayButton");
+      videoContainer.gotoAndStop("video");
+      videoContainer.video.complete = videoComplete;
+      if(gIsBillboard)
+      {
+         _root.trackCampaign(gCampaignName,"VideoReplayed","Billboard");
+      }
+      else
+      {
+         _root.trackCampaign(gCampaignName,"VideoReplayed",gVideoEventSubChoice);
+      }
+   };
+   videoContainer.replayButton.onRollOver = function()
+   {
+      _root.useArrow();
+   };
+}
+var gStartedQuiz = false;
+var numComplete = 0;
+var gIsBillboard = false;
+var gVideoEventSubChoice = "";
+var gCampaignName;
+var gTrackingPixel;
+var gMovieClickURL;
+var gClickURL;
+var gFile2;
+initCampaignVars();
+var gSubChoice = "Interior Posters";
+clickURL.onRelease = function()
+{
+   _root.trackCampaign(gCampaignName,"ClickToSponsor",gSubChoice);
+   getURL(gClickURL,"_blank");
+};
+clickURL.onRollOver = _root.useArrow;
+gSubChoice = "Start";
+startButton.onRelease = function()
+{
+   _root.camera.scene.beginGame();
+   _root.popupBack.btnClose.onRelease();
+};

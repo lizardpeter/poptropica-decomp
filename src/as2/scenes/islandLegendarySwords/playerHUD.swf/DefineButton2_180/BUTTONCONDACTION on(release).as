@@ -1,0 +1,2 @@
+menu.swordDisplay.SortAndDisplay();
+play();

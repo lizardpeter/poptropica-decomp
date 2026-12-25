@@ -1,0 +1,11 @@
+scene = _root.camera.scene;
+copy = scene.attachMovie("PlatformHit", "adHit" + scene.getNextHighestDepth(), scene.getNextHighestDepth());
+copy.funcName = "platformMovingHit";
+copy._x = scene.rowboat._x + _parent.dir * this._x;
+copy._y = scene.rowboat._y + this._y;
+copy._rotation = _parent.dir * this._rotation;
+copy._xscale = this._xscale;
+copy._yscale = this._yscale;
+copy._alpha = 0;
+this._visible = false;
+copy.onEnterFrame = _parent.moveHit;

@@ -1,0 +1,1 @@
+soundRecord.gotoAndPlay("on");

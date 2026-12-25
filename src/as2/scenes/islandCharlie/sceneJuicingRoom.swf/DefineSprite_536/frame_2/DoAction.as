@@ -1,0 +1,1 @@
+orange.gotoAndPlay(2);

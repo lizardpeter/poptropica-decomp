@@ -1,0 +1,24 @@
+class com.poptropica.util.XmlLoader
+{
+   function XmlLoader()
+   {
+      this._xml = new XML();
+      this._xml.ignoreWhite = true;
+      this._xml.onLoad = Delegate.create(this, this.loaded);
+      mx.events.EventDispatcher.initialize(this);
+   }
+   function load(path)
+   {
+      trace("XmlLoader load path : " + path);
+      this._xml.load(path);
+   }
+   function loaded(success) /*: 5 3 */
+   {
+      trace("XmlLoader result : " + success);
+      this.dispatchEvent({type: "Loaded", result: success});
+   }
+   function get xml()
+   {
+      return this._xml;
+   }
+}

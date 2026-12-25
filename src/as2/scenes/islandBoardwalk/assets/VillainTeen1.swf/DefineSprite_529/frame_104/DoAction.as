@@ -1,0 +1,1 @@
+hand.gotoAndStop(2);

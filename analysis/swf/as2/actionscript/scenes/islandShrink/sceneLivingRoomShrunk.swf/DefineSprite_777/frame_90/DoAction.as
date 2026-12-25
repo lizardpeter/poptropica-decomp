@@ -1,0 +1,2 @@
+gotoAndStop("feeding");
+play();

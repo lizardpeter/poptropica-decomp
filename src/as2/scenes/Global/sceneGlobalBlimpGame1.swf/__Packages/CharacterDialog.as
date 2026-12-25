@@ -1,0 +1,123 @@
+class CharacterDialog
+{
+   var _clip = null;
+   var _character = null;
+   var _busy = false;
+   function CharacterDialog(container, asset) /*: 4 3 2 */
+   {
+      this._container = container;
+      this._asset = asset;
+      this._eventManager = new EventManager();
+      mx.events.EventDispatcher.initialize(this);
+   }
+   function show(look, dialog, npcLook) /*: 6 3 4 0 */
+   {
+      if(look != undefined)
+      {
+         this._look = look;
+      }
+      if(dialog != undefined)
+      {
+         this._dialog = dialog;
+      }
+      if(this._clip != null)
+      {
+         caurina.transitions.Tweener.removeTweens(this._clip);
+         if(this._character == null)
+         {
+            this._characterContainer = this._clip.character;
+            this._character = new entity.character.Character(this._characterContainer);
+            this._eventManager.add(this._character, "character", "Loaded", Delegate.create(this, this.setupCharacter));
+            this._character.load();
+         }
+         else
+         {
+            this._character.updateLook(this._look);
+            this.displayText();
+            if(this._clip._alpha != 100)
+            {
+               caurina.transitions.Tweener.addTween(this._clip, {_alpha: 100, time: 0.5});
+            }
+         }
+      }
+      else
+      {
+         this.display();
+      }
+   }
+   function displayText()
+   {
+      this._busy = true;
+      this._clip.label.text = "";
+      var _loc4_ = 25;
+      var _loc5_ = 2000;
+      for(var _loc3_ = 0; _loc3_ < this._dialog.length; _loc3_++)
+      {
+         _global.setTimeout(Delegate.create(this, this.addLetter, this._dialog.charAt(_loc3_)), _loc3_ * _loc4_);
+      }
+      this.startCharacterTalking();
+      _global.setTimeout(Delegate.create(this, this.stopCharacterTalking), _loc4_ * this._dialog.length);
+      _global.setTimeout(Delegate.create(this, this.hide), _loc4_ * this._dialog.length + _loc5_);
+   }
+   function addLetter(letter)
+   {
+      this._clip.label.text += letter;
+   }
+   function hide() /*: 5 */
+   {
+      caurina.transitions.Tweener.removeTweens(this._clip);
+      if(this._clip._alpha != 0)
+      {
+         caurina.transitions.Tweener.addTween(this._clip, {_alpha: 0, time: 0.5, onComplete: Delegate.create(this, this.hidden)});
+      }
+      this._busy = false;
+   }
+   function hidden() /*: 3 */
+   {
+      this.dispatchEvent({type: "Complete"});
+   }
+   function startCharacterTalking()
+   {
+      this._character.__get__clip().talking = true;
+      this._character.__get__clip().avatar.head.mouth.gotoAndStop("talk");
+      this._character.__get__clip().avatar.head.eyes.pupils.gotoAndStop(2);
+   }
+   function stopCharacterTalking()
+   {
+      this._character.__get__clip().talking = false;
+      this._character.__get__clip().avatar.head.mouth.gotoAndStop(this._character.__get__clip().avatar.mouthFrame);
+      this._character.__get__clip().avatar.head.eyes.pupils.gotoAndStop(1);
+   }
+   function display()
+   {
+      var _loc4_ = new MovieClipLoader();
+      var _loc2_ = new Object();
+      var _loc3_ = this._container.getNextHighestDepth();
+      _loc4_.addListener(_loc2_);
+      _loc2_.onLoadInit = Delegate.create(this, this.setup);
+      _loc2_.onLoadError = Delegate.create(this, this.loadError);
+      this._clip = this._container.createEmptyMovieClip("CharacterDialog" + _loc3_, _loc3_);
+      _loc4_.loadClip(this._asset, this._clip);
+   }
+   function setup(clip)
+   {
+      trace("new dialog loaded : " + clip);
+      this._clip._alpha = 0;
+      this.show();
+   }
+   function loadError(clip, error)
+   {
+      trace("dialog load error :: " + error);
+   }
+   function setupCharacter(event)
+   {
+      this._eventManager.remove(this._character, "character", "Loaded");
+      this._character.__get__clip()._xscale = -this._character.__get__clip()._xscale;
+      this._character.__get__clip().setMask(this._clip.characterMask);
+      this.show();
+   }
+   function get busy()
+   {
+      return this._busy;
+   }
+}

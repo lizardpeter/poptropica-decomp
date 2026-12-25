@@ -1,0 +1,1 @@
+gotoAndStop("pad0");

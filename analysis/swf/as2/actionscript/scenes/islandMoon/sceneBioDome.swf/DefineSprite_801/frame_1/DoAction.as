@@ -1,0 +1,2 @@
+id = "zeroGravityHit";
+pushFromCenter = true;

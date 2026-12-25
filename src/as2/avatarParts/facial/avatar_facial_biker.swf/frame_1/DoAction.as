@@ -1,0 +1,2 @@
+boysOnly = true;
+hideHair = true;

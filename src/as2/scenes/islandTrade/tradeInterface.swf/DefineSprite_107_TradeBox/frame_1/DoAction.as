@@ -1,0 +1,3 @@
+bg.onRollOver = function()
+{
+};

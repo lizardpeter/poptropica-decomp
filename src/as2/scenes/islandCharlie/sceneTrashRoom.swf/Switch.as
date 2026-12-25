@@ -1,0 +1,1 @@
+#linkage "Switch" TrashSwitch

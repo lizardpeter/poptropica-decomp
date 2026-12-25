@@ -1,0 +1,3 @@
+interface game.character.INpc
+{
+}

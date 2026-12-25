@@ -1,0 +1,1 @@
+bg.gotoAndPlay("land");

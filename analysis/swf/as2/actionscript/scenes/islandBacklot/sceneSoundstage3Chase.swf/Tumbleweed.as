@@ -1,0 +1,1 @@
+Object.registerClass("Tumbleweed",Tumbleweed);

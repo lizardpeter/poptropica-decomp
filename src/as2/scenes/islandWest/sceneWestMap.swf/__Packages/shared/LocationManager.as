@@ -1,0 +1,51 @@
+class shared.LocationManager
+{
+   function LocationManager(scope, mapGrid) /*: 4 3 2 */
+   {
+      this.mScope = scope;
+      this.mMapGrid = mapGrid;
+      this.mGroup = new GroupManager();
+      mx.events.EventDispatcher.initialize(this);
+   }
+   function createLocation(clip, sceneData, rotation)
+   {
+      var _loc2_ = new shared.mapElement.Location(clip, rotation);
+      _loc2_.addEventListener("LocationRollOver", Delegate.create(this, this.locationRollOverEvent));
+      _loc2_.addEventListener("EntranceRollOver", Delegate.create(this, this.entranceRollOverEvent));
+      _loc2_.addEventListener("EntrancePress", Delegate.create(this, this.entrancePressEvent));
+      if(sceneData != undefined)
+      {
+         _loc2_.setSceneData(sceneData);
+      }
+      this.mGroup.addElement(_loc2_, clip._name);
+   }
+   function getLocationRotation(id)
+   {
+      var _loc2_ = this.mGroup.getElementByID(id);
+      return _loc2_.getRotation();
+   }
+   function lockLocation(id)
+   {
+      var _loc2_ = this.getElementByID(id);
+      _loc2_.lock(true);
+   }
+   function getLocations()
+   {
+      return this.mGroup.getAllElements();
+   }
+   function getElementByID(id)
+   {
+      return this.mGroup.getElementByID(id);
+   }
+   function locationRollOverEvent(e)
+   {
+   }
+   function entranceRollOverEvent(e) /*: 5 4 */
+   {
+      this.dispatchEvent({type: "LocationEntranceRollOver", scene: e.scene});
+   }
+   function entrancePressEvent(e) /*: 6 2 */
+   {
+      this.dispatchEvent({type: "MoveToLocationEntrance", position: e.position, scene: e.scene});
+   }
+}

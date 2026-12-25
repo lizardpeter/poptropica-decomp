@@ -1,0 +1,1 @@
+#linkage "lightGoat" code.Goat

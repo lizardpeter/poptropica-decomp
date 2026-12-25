@@ -1,0 +1,2 @@
+hideHair = true;
+questOnly = true;

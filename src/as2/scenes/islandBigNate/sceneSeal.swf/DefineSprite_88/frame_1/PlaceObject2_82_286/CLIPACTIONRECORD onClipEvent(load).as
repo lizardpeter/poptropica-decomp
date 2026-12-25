@@ -1,0 +1,1 @@
+visClip = _parent.rock;

@@ -1,0 +1,2 @@
+hasSnow = true;
+hasPrints = true;

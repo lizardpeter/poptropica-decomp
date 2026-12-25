@@ -1,0 +1,1 @@
+delete penAnimation.pen.onEnterFrame;

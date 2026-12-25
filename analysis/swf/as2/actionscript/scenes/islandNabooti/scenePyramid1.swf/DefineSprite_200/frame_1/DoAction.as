@@ -1,0 +1,1 @@
+shine._visible = false;

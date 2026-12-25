@@ -1,0 +1,2 @@
+questOnly = true;
+doRotation = true;

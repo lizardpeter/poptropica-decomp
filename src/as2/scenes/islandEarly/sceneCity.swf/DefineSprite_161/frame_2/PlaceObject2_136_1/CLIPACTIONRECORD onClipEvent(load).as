@@ -1,0 +1,3 @@
+Ground = _y + 400;
+VelocityY = -1 * random(20);
+OriginalY = _y;

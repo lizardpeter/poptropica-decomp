@@ -1,0 +1,1 @@
+gotoAndPlay("stand_sign");

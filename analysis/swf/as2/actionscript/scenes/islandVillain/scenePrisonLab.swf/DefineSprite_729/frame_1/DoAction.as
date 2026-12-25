@@ -1,0 +1,11 @@
+_root.convertToBitmap(top,false);
+_root.convertToBitmap(highlights1,false);
+_root.convertToBitmap(highlights2,false);
+_root.convertToBitmap(frame,false);
+_root.convertToBitmap(podbod,false);
+_root.convertToBitmap(fluid,false);
+_root.convertToBitmap(cover,false);
+fluid._alpha = 98;
+highlights1._alpha = 0;
+highlights2._alpha = 0;
+cover._alpha = 30;
