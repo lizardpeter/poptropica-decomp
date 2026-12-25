@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Poptropica</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #note { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; background: #000; }
+  #note[hidden], #choose[hidden] { display: none; }
+  #note p { margin: 0; max-width: 34em; }
+  label { background: #139ffe; border-radius: 8px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
+  label:focus-within { outline: 3px solid #fff; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="note"><p id="text" role="status">Loading</p>
+<label id="choose" hidden>Choose the folder<input id="folder" type="file" webkitdirectory multiple></label></div>
+<script type="module">
+import init, { start } from "./poptropica.js";
+
+// ?files= is the address of the original's files; otherwise they are looked for beside this page
+const address = (new URLSearchParams(location.search).get("files") ?? "files").replace(/\/+$/, "");
+const [note, text, choose, folder] = ["note", "text", "choose", "folder"].map(id => document.getElementById(id));
+/** Files of a folder that was chosen, by their path in it. */
+let chosen = null;
+
+window.poptropicaFile = async name => {
+  if (chosen) {
+    const file = chosen.get(name.toLowerCase());
+    if (!file) throw new Error("not in the folder");
+    return file.arrayBuffer();
+  }
+  const answer = await fetch(`${address}/${name.split("/").map(encodeURIComponent).join("/")}`);
+  if (!answer.ok) throw new Error(`status ${answer.status}`);
+  return answer.arrayBuffer();
+};
+window.poptropicaReady = () => { note.hidden = true; document.body.dataset.ready = "yes"; document.getElementById("game").focus(); };
+window.poptropicaFailed = message => { note.hidden = false; choose.hidden = true; text.textContent = message; };
+
+async function play() {
+  text.textContent = "Loading";
+  choose.hidden = true;
+  try {
+    await init();
+    start();
+  } catch (e) {
+    window.poptropicaFailed(`This browser can't run the game: ${e.message ?? e}`);
+  }
+}
+
+folder.addEventListener("change", () => {
+  const files = [...folder.files];
+  const main = files.find(f => /(^|\/)char\.swf$/i.test(f.webkitRelativePath));
+  if (!main) {
+    text.textContent = "There is no char.swf in that folder. Choose the folder that holds it.";
+    return;
+  }
+  const root = main.webkitRelativePath.slice(0, -"char.swf".length);
+  chosen = new Map(files.filter(f => f.webkitRelativePath.startsWith(root)).map(f => [f.webkitRelativePath.slice(root.length).toLowerCase(), f]));
+  play();
+});
+
+const there = await fetch(`${address}/char.swf`, { method: "HEAD" }).then(a => a.ok, () => false);
+if (there) {
+  play();
+} else {
+  text.textContent = "This needs the files of the original game, which don't come with it. Choose the folder that has char.swf in it; nothing leaves this device.";
+  choose.hidden = false;
+}
+</script>
+</body>
+</html>

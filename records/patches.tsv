@@ -1,0 +1,10 @@
+id	build	script	kind	description	test
+P0001	as2	gameplay.swf/frame_1/DoAction.as	modernize	Rooms are drawn as vectors at the window's resolution, instead of as one picture of 640x480 pixels enlarged	enhanced-rust/crates/render tests
+P0002	as2	gameplay.swf/frame_1/DoAction.as	modernize	The view is as wide as the window (560 to 1710 at a height of 480) instead of always 640	enhanced-rust/crates/client/src/app.rs
+P0003	as2	gameplay.swf/frame_1/DoAction.as	modernize	The pictures between two of the 31 frames a second are drawn too; the rules still move 31 times a second	enhanced-rust/crates/client/src/blend.rs
+P0004	as2	char.swf/frame_1/DoAction.as	feature	Arrow keys, WASD and Space walk, jump and climb; fingers work like the mouse	
+P0005	as2	scenes/islandEarly/sceneCity.swf/DefineSprite_167/frame_1/PlaceObject2_11_ExitClick_5790/CLIPACTIONRECORD onClipEvent(load).as	feature	Rooms that only held advertisements are passed over, and the empty frames for advertisements are hidden	enhanced-rust/crates/game/tests/early.rs
+P0006	as2	char.swf/frame_1/DoAction.as	bugfix	Whoever climbs down a rope to an exit leaves through it (B0006), and exits up to 30 pixels above or below are reached instead of 20 (B0007)	enhanced-rust/crates/game/tests/early.rs
+P0007	as2	gameplay.swf/frame_1/DoAction.as	feature	Everything is saved on the device: there are no accounts and nothing is sent anywhere	enhanced-rust/crates/game/tests/early.rs
+P0008	as2	popups/getcard.swf/frame_1/DoAction.as	modernize	A found card stays until it is clicked, and the backpack shows all cards at once	
+P0009	as2	char.swf/frame_1/DoAction.as	modernize	People can be clicked anywhere between their arms and legs too	

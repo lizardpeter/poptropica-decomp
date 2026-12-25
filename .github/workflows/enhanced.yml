@@ -1,0 +1,49 @@
+# The enhanced build: tests on the original's files, and builds for the web and Windows.
+name: enhanced
+on:
+  push:
+    branches: [main]
+    paths: [enhanced-rust/**, .github/workflows/enhanced.yml, target.toml]
+  pull_request:
+    paths: [enhanced-rust/**, .github/workflows/enhanced.yml, target.toml]
+permissions: { contents: read }
+defaults:
+  run: { working-directory: enhanced-rust }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache@v4
+        with:
+          path: .work/originals/as2.zip
+          key: as2-${{ hashFiles('target.toml') }}
+      - run: python3 tools/fetch_originals.py as2
+        working-directory: .
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: enhanced-rust }
+      - run: cargo fmt --check
+      - run: cargo clippy --release --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --release --locked --workspace
+      - name: Web
+        run: |
+          version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+          curl -sSfL "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$version/wasm-bindgen-$version-x86_64-unknown-linux-musl.tar.gz" | tar xz -C /tmp
+          PATH="/tmp/wasm-bindgen-$version-x86_64-unknown-linux-musl:$PATH" sh crates/client/build-web.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: enhanced-rust/dist }
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: enhanced-rust }
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: enhanced-rust/target/release/Poptropica.exe }
